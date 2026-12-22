@@ -22,7 +22,8 @@
 }
 
 html {
-  scroll-padding-top: 1.5rem;
+  /* Clears the sticky header: 7.5rem on phones (two rows), 5.5rem from 62.5rem (one row). */
+  scroll-padding-top: 7.5rem;
 }
 
 body {
@@ -85,6 +86,9 @@ img {
 
 /* Header */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -107,7 +111,9 @@ img {
 .site-nav {
   order: 3;
   display: flex;
-  flex-wrap: wrap;
+  /* One row that scrolls sideways on phones, so the stuck header stays two rows high. */
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 0 1.5rem;
   width: 100%;
   border-top: 1px solid var(--rule);
@@ -184,6 +190,10 @@ main:has(.admission:last-child) + .site-footer {
 }
 
 @media (min-width: 62.5rem) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
   .site-header {
     flex-wrap: nowrap;
     gap: 2rem;
@@ -192,7 +202,8 @@ main:has(.admission:last-child) + .site-footer {
   .site-nav {
     order: 0;
     width: auto;
-    gap: 2rem;
+    /* Tighter on small laptops so seven items fit sooner; below that the row swipes. */
+    gap: clamp(1rem, 1.5vw, 2rem);
     border-top: 0;
   }
 

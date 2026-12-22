@@ -120,7 +120,7 @@ The logo's blue and grey on white, with a blue-black ink and a few pale tints fo
 - **Paper** (`--paper`): page, header and footer ground; lit cards.
 - **Grid** (`--grid`): the 1px graph-paper lines.
 - **Ink** (`--ink`): text, the pin border, the footer's top rule, the skip link and the pressed button.
-- **Muted** (`--muted`): section leads, the inactive language, elective courses, the stand label.
+- **Muted** (`--muted`): section leads, the inactive language, opened fold rows, the stand label.
 - **Logo grey** (`--grey`): cards not yet flipped. It is a card colour, not a text colour.
 - **Rule** (`--rule`): hairlines in the header and between list rows.
 
@@ -196,8 +196,11 @@ Plain ink text, underlined 2px at 0.35em offset on hover. The language switch is
 ### Lists and tables
 - **Marker rows:** blue square, 0.875rem gap, 0.875rem vertical padding, hairline above.
 - **Fact list:** semibold term, 1rem vertical padding, hairline above.
-- **Inline list:** muted items joined by a middle dot, for secondary items.
+- **Fold row:** a native `<details>` row for course descriptions and FAQ answers. The summary is at least 2.75rem high with a blue plus drawn from two 2px bars; the upright bar goes when the row is open. The answer is muted, 62ch wide.
 - **Stages table:** full width, stage on the left, status on the right in small pale text.
+
+### People list
+Committee members: a 5rem square portrait, unframed and with no radius, then the name in semibold over the position, with a hairline above each row. Portraits are 240px square crops in `public/committee/`, numbered in list order.
 
 ### Photos
 Full column width, unframed, square, with a pin for the caption.
@@ -209,6 +212,12 @@ A canvas of square flip cards on a blue field, spelling one short phrase at a ti
 - **Motion:** a column sweep of 500ms with quartic ease-out, then a 3s hold. It stops when off screen or paused.
 - **Below the field:** a visible label naming the current phrase, and the pause button.
 - **Accessibility:** the canvas and label are hidden from screen readers; the offer is given as hidden text inside the headline. With `prefers-reduced-motion`, the first phrase is shown still and there is no pause button.
+
+### Drifting cards (parallax)
+Two fixed fields of stray cards behind the home page content, in `app/[lang]/parallax.css`. The far field is pale and travels 30rem over the whole scroll; the near field is the grid colour, sparser, and travels 60rem. The admission band's card rows slide half a tile sideways as the band crosses the screen.
+- **Colour:** pale and grid only, never blue or grey, so text over a card keeps its contrast.
+- **Motion:** tied to scroll position, not to time. Still under `prefers-reduced-motion` and in browsers without scroll-driven animation.
+- **Accessibility:** pseudo-elements with no pointer events.
 
 ## Do's and Don'ts
 

@@ -47,7 +47,9 @@ export default async function LangLayout({
     ["#program", t.nav.program],
     ["#courses", t.nav.courses],
     ["#format", t.nav.format],
+    ["#committee", t.nav.committee],
     ["#work", t.nav.work],
+    ["#faq", t.nav.faq],
     ["#admission", t.nav.admission],
   ];
 

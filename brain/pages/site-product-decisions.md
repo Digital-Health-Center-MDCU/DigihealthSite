@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [product, audience, i18n, stack]
 created: "2026-12-22T20:25:45"
-updated: "2026-12-22T20:25:45"
+updated: "2026-12-22T23:25:46"
 ---
 
 <!-- compiled_truth -->
@@ -29,4 +29,10 @@ updated: "2026-12-22T20:25:45"
   kind: decision
   summary: Recorded the four product decisions and what stays undecided
   source: "owner, chat 2026-12-22 (impeccable init)"
+  affects: [site-product-decisions]
+
+- time: 2026-12-22T23:25:46
+  kind: decision
+  summary: "Owner decided (2026-12-22): the old About Program and Academic content (who it is for, careers, Program Committee, course descriptions, FAQ) lives on the home page, opened on tap where long. Separate About and Academics pages were ruled out: more to build and an extra click to reach important content."
+  source: "owner, chat 2026-12-22"
   affects: [site-product-decisions]

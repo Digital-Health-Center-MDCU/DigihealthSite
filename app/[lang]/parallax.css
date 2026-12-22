@@ -1,0 +1,65 @@
+/* Home page: two fields of stray cards behind the content. They drift slower than the page as it scrolls. */
+/* Decoration only: pseudo-elements, so nothing here reaches assistive technology. */
+/* By default the fields scroll with the page, so they sit still on the graph paper. */
+body {
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Far field: pale cards, 16 squares to a tile. Only pale, so text over a card keeps its contrast. */
+body::before {
+  --travel: 30rem;
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'><path fill='%23dce0ff' d='M41 21h19v19h-19zM61 21h19v19h-19zM241 61h19v19h-19zM121 121h19v19h-19zM281 161h19v19h-19zM281 181h19v19h-19zM1 221h19v19h-19zM161 261h19v19h-19zM181 261h19v19h-19zM181 281h19v19h-19z'/></svg>")
+    0 0 / 20rem 20rem;
+}
+
+/* Near field: fewer, fainter cards on a wider tile, moving twice as far. */
+body::after {
+  --travel: 60rem;
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 560'><path fill='%23eef0f7' d='M101 41h19v19h-19zM421 81h19v19h-19zM441 81h19v19h-19zM221 201h19v19h-19zM21 321h19v19h-19zM21 341h19v19h-19zM501 381h19v19h-19zM301 481h19v19h-19zM321 481h19v19h-19z'/></svg>")
+    0 0 / 35rem 35rem;
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(calc(-1 * var(--travel)));
+  }
+}
+
+/* The admission band's card rows slide half a tile sideways while the band crosses the screen. */
+@keyframes slide {
+  to {
+    background-position:
+      -10rem 0,
+      0 0;
+  }
+}
+
+/* Still where the browser lacks scroll-driven animation, and for visitors who turned motion off. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    body::before,
+    body::after {
+      position: fixed;
+      inset: 0 0 auto;
+      height: calc(100lvh + var(--travel));
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .admission {
+      animation: slide linear both;
+      animation-timeline: view();
+    }
+  }
+}

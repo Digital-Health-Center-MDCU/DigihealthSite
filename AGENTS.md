@@ -10,7 +10,7 @@ Audience: prospective students, current students and faculty.
 The site is a Next.js 16 app (App Router, React 19) in `app/`. So far it has one page, the home page, in Thai (`/th`) and English (`/en`); `/` redirects to `/th`. Product facts (audience, positioning, languages, constraints) are in `PRODUCT.md`. The repo also holds planning scaffolding and its own checks:
 
 - `app/[lang]/` — the pages. `dictionaries/th.ts` and `en.ts` hold all copy; `en.ts` is typed against `th.ts`, so a missing key fails the type check.
-- `app/globals.css` — the design tokens, base styles, header and footer (plain CSS, no framework). Home page styles are in `app/[lang]/hero.css` and `app/[lang]/sections.css`.
+- `app/globals.css` — the design tokens, base styles, header and footer (plain CSS, no framework). Home page styles are in `app/[lang]/hero.css`, `app/[lang]/sections.css` and `app/[lang]/parallax.css`; the sections below the hero are components in `app/[lang]/sections.tsx`.
 - `public/` — logos and photos taken from the old site.
 - `openspec/` — spec-driven change proposals (`changes/`) and accepted specs (`specs/`).
 - `brain/` and `BRAIN.md` — the Project Brain: durable decisions, requirements and constraints.
