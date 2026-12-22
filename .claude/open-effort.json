@@ -1,0 +1,14 @@
+{
+  "name": "Superpowers Flow",
+  "stages": [
+    { "name": "brainstorm", "skills": ["superpowers:brainstorming"], "effort": "high" },
+    { "name": "plan", "skills": ["superpowers:writing-plans"], "effort": "high" },
+    {
+      "name": "build",
+      "skills": ["superpowers:executing-plans", "superpowers:subagent-driven-development"],
+      "effort": "medium"
+    },
+    { "name": "review", "skills": ["superpowers:requesting-code-review", "check"], "effort": "high" },
+    { "name": "finish", "skills": ["superpowers:finishing-a-development-branch"], "effort": "low" }
+  ]
+}

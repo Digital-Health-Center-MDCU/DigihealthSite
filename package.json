@@ -1,0 +1,26 @@
+{
+  "name": "digihealthsite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "prepare": "lefthook install",
+    "doctor": "npx react-doctor@latest",
+    "test:e2e": "e2e run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@e2e-dev/core": "^0.26.1",
+    "@e2e-dev/desktop": "^0.1.1",
+    "@e2e-dev/mobile": "^0.13.1",
+    "@e2e-dev/web": "^0.17.2",
+    "@types/node": "^26.6.12",
+    "e2e": "^0.26.1",
+    "lefthook": "^2.3.3",
+    "typescript": "^7.1.2"
+  }
+}
