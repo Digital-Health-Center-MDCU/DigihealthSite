@@ -3,7 +3,7 @@ title: "In browser tests, pick an element by its text with a filter on a locator
 author: BliztRipper
 date: 2026-12-22
 branch: feat/home-redesign
-cost: { minutes: 19, tokens: 140264 }
+cost: { minutes: 79, tokens: 557472 }
 id: l-e8a592e7
 scope: repo
 status: active
@@ -23,10 +23,12 @@ touches:
 
 ## Decided
 Browser tests find an element by text with `locator(selector).filter({ hasText: /^exact start/ })`. Run them against the port the dev server is actually using.
+The header and footer stay white in dark mode so the logo and faculty crest are unchanged. The colour pairs are declared on `:root` and again on `.site-header` and `.site-footer`.
 
 ## Tried and ruled out
 - `browser.locator("summary", { hasText: "..." })`: the option is ignored, so the locator matched all 21 rows and failed with LOCATOR_AMBIGUOUS.
 - `browser.getByText(...)`: not a function on `browser` in this runner.
+Setting only `color-scheme: light` on the header and footer. In the browser they still turned navy: the build rewrites `light-dark()` so each pair is resolved on the element that declares it, and children inherit the resolved dark value.
 
 ## Watch out
 - `hasText` checks the whole subtree's text, so anchor the pattern (`^...$`) and scope the selector (`#faq summary`) to get exactly one match.
@@ -35,3 +37,6 @@ Browser tests find an element by text with `locator(selector).filter({ hasText: 
 In the code:
 - tests/web.e2e.ts
 - `APP_URL=http://localhost:3210 pnpm run test:e2e`
+Any new block that must keep one mode (a white card for a logo, an always-dark panel) needs the pairs declared on it as well as `color-scheme`. Reading a pair from script with `getPropertyValue` is unreliable for the same reason; the dot canvas reads its own computed `color` instead.
+
+In the code: `app/globals.css` (the `:root, .site-header, .site-footer` rule), `app/[lang]/theme.css` (`.particles { color: var(--dot) }`), `app/[lang]/particles.tsx`.

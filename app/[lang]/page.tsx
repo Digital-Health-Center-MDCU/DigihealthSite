@@ -1,6 +1,6 @@
 import "./hero.css";
-import "./parallax.css";
 import "./sections.css";
+import "./work/entries.css";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { JSX } from "react";
@@ -14,6 +14,7 @@ import {
   FactList,
   Faq,
   SectionHead,
+  Work,
 } from "./sections";
 
 export default async function HomePage({
@@ -100,26 +101,7 @@ export default async function HomePage({
 
       <Committee t={t} />
 
-      <section className="section" id="work">
-        <SectionHead title={t.work.title} lead={t.work.lead} />
-        <div>
-          <figure className="photo">
-            <Image
-              src="/photos/mamamate-team.jpg"
-              alt={t.work.photoAlt}
-              width={1600}
-              height={900}
-              sizes="(min-width: 62.5rem) 52vw, 100vw"
-            />
-            <figcaption className="pin">{t.work.photoCaption}</figcaption>
-          </figure>
-          <ul className="work-list">
-            {t.work.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Work t={t} lang={lang} />
 
       <Faq t={t} />
 

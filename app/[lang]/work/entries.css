@@ -1,0 +1,59 @@
+/* Home page: the student work entries. Tokens are in app/globals.css. */
+.entries {
+  list-style-type: "";
+}
+
+/* Student work: each entry is one link, picture first. */
+.entries a {
+  display: grid;
+  gap: 0.875rem 1.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.entries img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* A poster is tall: show its top, where the title is. */
+.entries .poster {
+  object-position: top;
+}
+
+.entries a > span {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+
+.entries time {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.entries strong {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.entries a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.entries span > span {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 45rem) {
+  .entries a {
+    grid-template-columns: 14rem 1fr;
+  }
+}

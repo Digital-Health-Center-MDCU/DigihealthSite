@@ -1,0 +1,58 @@
+/* The mode button in the header and the dot field behind every page. Tokens are in app/globals.css. */
+/* Light and dark button: the moon offers dark, the sun offers light. */
+.theme {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme:hover {
+  color: var(--accent);
+}
+
+.theme .to-light,
+:root[data-theme="dark"] .theme .to-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme .to-light {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme .to-dark {
+    display: none;
+  }
+
+  :root:not([data-theme]) .theme .to-light {
+    display: block;
+  }
+}
+
+/* The dot field behind every page; particles.tsx draws it in this element's colour. */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  /* The tallest the viewport gets, so a phone's address bar never resizes the field. */
+  height: 100lvh;
+  color: var(--dot);
+  pointer-events: none;
+}

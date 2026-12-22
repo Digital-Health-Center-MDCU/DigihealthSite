@@ -1,9 +1,8 @@
 ---
 name: Digi Health
-description: A card-stunt stand on white graph paper, in the logo's blue and grey, with light type.
+description: A card-stunt stand over a quiet field of dots, in the logo's blue and grey, with light type, in a light and a dark mode.
 colors:
   paper: "#fff"
-  grid: "#eef0f7"
   ink: "#14163a"
   muted: "#4b5070"
   blue: "#2e38ff"
@@ -87,38 +86,43 @@ components:
 
 **Creative North Star: "The Card-Stunt Stand"**
 
-The world is the flip-card stand of the Chulalongkorn and Thammasat football match. A field of small square cards spells a message, then flips to the next one. Around that field the page is calm: white graph paper, large light type, hairline rules and solid square blocks of the logo's blue.
+The world is the flip-card stand of the Chulalongkorn and Thammasat football match. A field of small square cards spells a message, then flips to the next one. Around that field the page is calm: a plain ground with a slow field of small dots, large light type, hairline rules and solid square blocks of the logo's blue. The owner replaced the earlier graph paper and drifting cards on 2026-12-23 because they competed with the text.
 
-The square is the only shape. It is the graph-paper cell, the card in the stand, the marker beside a list row, the band of cards on top of the closing blue field, and the corner of every button and label.
+The square is the only shape in the content (the dots of the background are the one exception). It is the card in the stand, the marker beside a list row, the band of cards on top of the closing blue field, and the corner of every button and label.
 
 The logo (`public/brand/digihealth-logo.png`) is fixed, and its blue (#2E38FF) and grey (#4A4A4A) are the brand colours. The owner set these two constraints; everything else was open to design.
 
 The site must not feel too casual for Chulalongkorn, like a hospital or clinic, or like a generic university site.
 
 **Key Characteristics:**
-- White graph-paper ground with a 1.25rem square.
+- A plain ground, white in light mode and deep navy in dark mode, with a slow dot field behind it.
 - One typeface, Anuphan, for Thai and Latin; large type is light.
 - Square corners and no shadows.
-- One moving element: the card stand.
+- Two moving elements: the card stand, and the slow dot field behind the page.
 - One solid blue field, at the page's destination.
 
 ### Not yet decided
 - The site icon (`app/icon.svg`) is a placeholder.
 - Only the home page exists, so there are no rules yet for forms, inputs, cards, dialogs or other page types.
-- There is no dark theme.
 
 ## Colors
 
 The logo's blue and grey on white, with a blue-black ink and a few pale tints for lines and states. Names match the custom properties in `app/globals.css`.
 
+### Light and dark
+Paper, ink, muted, rule, accent and dot are `light-dark()` pairs. The page follows the device setting; the button in the header pins the other mode by setting `data-theme` on `<html>` (stored on the device as `theme`), and switching back to the device's own mode clears the choice. The values in the front matter are the light ones. Dark: paper `#0b0d24`, ink `#eef0ff`, muted `#a9aecf`, rule `#2a2e55`, accent `#9aa0ff`.
+- The header and footer stay white in dark mode (`color-scheme: light`), so the logo and the faculty crest are shown as they are. The pairs are declared again on those two bars, because the build fixes each pair where it is declared.
+- The card stand, the main button and the admission field keep the logo blue in both modes. Photos and posters are not altered.
+
 ### Primary
-- **Logo blue** (`--blue`): the main button, list markers, the stand field, the admission field, focus outline and text selection.
+- **Logo blue** (`--blue`): the main button, the stand field, the admission field and text selection.
+- **Accent** (`--accent`): blue used as a mark, text or outline on the page ground: list markers, the fold-row plus and hover, the focus outline. Logo blue in light mode, a lighter blue in dark mode, where the logo blue is too dim on navy.
 - **Deep blue** (`--blue-deep`): button hover and the 1px seams between cards.
 - **Pale blue** (`--pale`): cards mid-flip and stray cards; secondary text on the blue field.
 
 ### Neutral
 - **Paper** (`--paper`): page, header and footer ground; lit cards.
-- **Grid** (`--grid`): the 1px graph-paper lines.
+- **Dot** (`--dot`): the background dot field.
 - **Ink** (`--ink`): text, the pin border, the footer's top rule, the skip link and the pressed button.
 - **Muted** (`--muted`): section leads, the inactive language, opened fold rows, the stand label.
 - **Logo grey** (`--grey`): cards not yet flipped. It is a card colour, not a text colour.
@@ -164,16 +168,15 @@ The page is mobile-first and full width. Sides are set by `--gutter`; there is n
 
 ## Elevation & Depth
 
-The system is flat. There are no shadows. Separation comes from 1px rules, from solid paper over the graph grid, and from the one solid blue field. Photo captions sit on top of the photo as bordered paper pins, without a shadow.
+The system is flat. There are no shadows. Separation comes from 1px rules, from the white header and footer bars, and from the one solid blue field. Photo captions sit on top of the photo as bordered paper pins, without a shadow.
 
 ## Shapes
 
 All corners are square. No element sets a border radius.
 
 The repeated form is a square cell:
-- **Graph paper:** 1.25rem (`--step`).
 - **Stand cards:** 4px below 45rem and 8px from 45rem (`--card`), each with a 1px seam.
-- **List marker:** one `--step` square in blue.
+- **List marker:** one 1.25rem (`--step`) square in the accent colour.
 - **Admission edge:** three rows of 8px cards, repeating along the top of the blue field.
 
 ## Components
@@ -199,6 +202,12 @@ Plain ink text, underlined 2px at 0.35em offset on hover. The language switch is
 - **Fold row:** a native `<details>` row for course descriptions and FAQ answers. The summary is at least 2.75rem high with a blue plus drawn from two 2px bars; the upright bar goes when the row is open. The answer is muted, 62ch wide.
 - **Stages table:** full width, stage on the left, status on the right in small pale text.
 
+### Entry list
+Student work on the home page: one link per article with a 16:9 picture (a poster shows its top), the date in muted small text, the title in semibold and a muted summary, with a hairline above each. Picture beside the text from 45rem. Styles in `app/[lang]/work/entries.css`.
+
+### Article page
+`app/[lang]/work/[slug]`: one reading column, 62ch text, the hero's light `h1`, semibold `h2`. Photos run at column width; a poster is capped at 32rem and has a text link to the full-size file. Styles in `app/[lang]/work/article.css`.
+
 ### People list
 Committee members: a 5rem square portrait, unframed and with no radius, then the name in semibold over the position, with a hairline above each row. Portraits are 240px square crops in `public/committee/`, numbered in list order.
 
@@ -213,11 +222,16 @@ A canvas of square flip cards on a blue field, spelling one short phrase at a ti
 - **Below the field:** a visible label naming the current phrase, and the pause button.
 - **Accessibility:** the canvas and label are hidden from screen readers; the offer is given as hidden text inside the headline. With `prefers-reduced-motion`, the first phrase is shown still and there is no pause button.
 
-### Drifting cards (parallax)
-Two fixed fields of stray cards behind the home page content, in `app/[lang]/parallax.css`. The far field is pale and travels 30rem over the whole scroll; the near field is the grid colour, sparser, and travels 60rem. The admission band's card rows slide half a tile sideways as the band crosses the screen.
-- **Colour:** pale and grid only, never blue or grey, so text over a card keeps its contrast.
-- **Motion:** tied to scroll position, not to time. Still under `prefers-reduced-motion` and in browsers without scroll-driven animation.
-- **Accessibility:** pseudo-elements with no pointer events.
+### Dot field (background)
+One fixed canvas behind every page (`app/[lang]/particles.tsx`, maths in `particle-field.ts`, styles in `theme.css`): small round dots, 0.6 to 1.8px, drifting a few px a second. It replaced the drifting cards.
+- **Count:** one dot per 1000 square px of screen, between 250 and 1500.
+- **Placement:** crowded toward the left and right edges, sparse in the middle, so text stays easy to read.
+- **Colour:** `--dot`, faint logo blue on white and a lighter blue on navy.
+- **Motion:** about 30 frames a second, stopped while the tab is hidden. Drawn once and still under `prefers-reduced-motion`.
+- **Accessibility:** hidden from assistive technology, no pointer events.
+
+### Mode button
+A 44px icon button at the end of the header (`app/[lang]/theme-switch.tsx`): a moon offers dark, a sun offers light, each with a hidden text label. CSS shows the one for the current mode, so the button is right before any script runs.
 
 ## Do's and Don'ts
 

@@ -1,6 +1,10 @@
 import Image from "next/image";
 import type { JSX } from "react";
+import type { Locale } from "./dictionaries";
 import type { Dictionary } from "./dictionaries/th";
+import { articles, formatDate } from "./work/articles";
+import { articlesEn } from "./work/articles-en";
+import { articlesTh } from "./work/articles-th";
 
 interface Fact {
   term: string;
@@ -136,6 +140,43 @@ export function Faq({ t }: { t: Dictionary }): JSX.Element {
           </details>
         ))}
       </div>
+    </section>
+  );
+}
+
+/** Student work: one entry per article, newest first; the whole entry links to its article. */
+export function Work({
+  t,
+  lang,
+}: {
+  t: Dictionary;
+  lang: Locale;
+}): JSX.Element {
+  const copies = lang === "th" ? articlesTh : articlesEn;
+  return (
+    <section className="section" id="work">
+      <SectionHead title={t.work.title} lead={t.work.lead} />
+      <ul className="entries">
+        {articles.map(({ slug, date, images: [image] }) => (
+          <li key={slug}>
+            <a href={`/${lang}/work/${slug}`}>
+              <Image
+                className={image.poster ? "poster" : undefined}
+                src={image.src}
+                alt=""
+                width={image.width}
+                height={image.height}
+                sizes="(min-width: 45rem) 14rem, 100vw"
+              />
+              <span>
+                <time dateTime={date}>{formatDate(date, lang)}</time>
+                <strong>{copies[slug].title}</strong>
+                <span>{copies[slug].summary}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

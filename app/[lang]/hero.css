@@ -49,8 +49,9 @@ h1 > span:not(.sr-only) {
   background: var(--blue-deep);
 }
 
+/* A fixed dark, not --ink: the label is white in both modes. */
 .btn:active {
-  background: var(--ink);
+  background: #14163a;
 }
 
 .link {
@@ -125,7 +126,7 @@ h1 > span:not(.sr-only) {
 
 .pin-button:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 
 .statement {

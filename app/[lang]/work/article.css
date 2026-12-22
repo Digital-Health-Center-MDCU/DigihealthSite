@@ -1,0 +1,59 @@
+/* A student work article: one reading column. Tokens are in app/globals.css. */
+.article {
+  display: grid;
+  gap: 1.25rem;
+  max-width: calc(44rem + 2 * var(--gutter));
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(4rem, 8vw, 7.5rem);
+}
+
+.article h1 {
+  text-wrap: balance;
+}
+
+.article > time {
+  color: var(--muted);
+}
+
+.article h2 {
+  margin-top: 1.5rem;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+}
+
+/* Lines inside a paragraph are kept: a name on one line, the role on the next. */
+.article p {
+  max-width: 62ch;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.article figure {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.article figure img {
+  width: 100%;
+}
+
+/* A poster is shown whole, at a width where its layout still reads. */
+.article .poster {
+  max-width: 32rem;
+}
+
+.article figcaption {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.article .link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 2.75rem;
+}
+
+.article .back {
+  margin-top: 1.5rem;
+}

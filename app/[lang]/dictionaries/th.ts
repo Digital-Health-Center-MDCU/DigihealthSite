@@ -18,6 +18,8 @@ export const th = {
     work: "ผลงานนิสิต",
     faq: "คำถามที่พบบ่อย",
     language: "ภาษา",
+    toDark: "เปลี่ยนเป็นโหมดมืด",
+    toLight: "เปลี่ยนเป็นโหมดสว่าง",
   },
   hero: {
     offer: "ปริญญาโท 1 ปี",
@@ -242,15 +244,8 @@ export const th = {
   work: {
     title: "ผลงานนิสิต",
     lead: "ผลงานวิจัยและผลงานวิชาการของนิสิตในหลักสูตร",
-    items: [
-      "ทีม MaMaMate นิสิต DigiHealth คว้ารางวัลชนะเลิศ Asia-Pacific Global Health Innovation Hackathon 2026",
-      "นิสิต DigiHealth รุ่นที่ 1 คว้า 3 รางวัลจาก Siriraj x MIT Hackathon 2026",
-      "นิสิต DigiHealth ได้รับคัดเลือกนำเสนอผลงานในงาน IEEE HEALTHCOM 2026",
-      "นิสิต DigiHealth ได้รับคัดเลือกนำเสนอผลงานในงาน IEEE-EMBS BHI 2026",
-      "นิสิต DigiHealth ได้รับคัดเลือกให้ไปนำเสนอผลงานแบบปากเปล่าในงาน AFSN 2026",
-    ],
-    photoAlt: "คนสี่คนนั่งทำงานรอบโต๊ะพร้อมแล็ปท็อป ที่โต๊ะของทีม MaMaMate ในงานแฮกกาธอน",
-    photoCaption: "ทีม MaMaMate ในงานแฮกกาธอน",
+    back: "กลับไปที่ผลงานนิสิต",
+    fullSize: "เปิดภาพขนาดเต็ม (เปิดในแท็บใหม่)",
     workshopAlt: "ผู้เข้าร่วมนั่งล้อมโต๊ะกลุ่มในห้องเรียนระหว่างการอบรม Design Thinking",
     workshopCaption: "อบรม Design Thinking",
   },

@@ -21,6 +21,8 @@ export const en: Dictionary = {
     work: "Student work",
     faq: "FAQ",
     language: "Language",
+    toDark: "Switch to dark mode",
+    toLight: "Switch to light mode",
   },
   hero: {
     offer: "A one-year master's degree",
@@ -245,16 +247,8 @@ export const en: Dictionary = {
   work: {
     title: "Student work",
     lead: "Research and academic work by students in the program.",
-    items: [
-      "Team MaMaMate, DigiHealth students, won first prize at the Asia-Pacific Global Health Innovation Hackathon 2026",
-      "DigiHealth's first cohort won three awards at the Siriraj x MIT Hackathon 2026",
-      "DigiHealth student selected to present at IEEE HEALTHCOM 2026",
-      "DigiHealth students selected to present at IEEE-EMBS BHI 2026",
-      "DigiHealth student selected for an oral presentation at AFSN 2026",
-    ],
-    photoAlt:
-      "Four people working around a table with laptops, at team MaMaMate's table at the hackathon",
-    photoCaption: "Team MaMaMate at the hackathon",
+    back: "Back to student work",
+    fullSize: "Open the full-size image (opens in a new tab)",
     workshopAlt:
       "People seated around group tables in a classroom during a Design Thinking workshop",
     workshopCaption: "Design Thinking workshop",
