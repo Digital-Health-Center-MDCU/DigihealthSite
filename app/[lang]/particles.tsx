@@ -27,11 +27,12 @@ export function Particles(): JSX.Element {
     let height = 0;
     let frame = 0;
     let last = 0;
+    // The canvas's own text colour is --dot, already resolved for the current mode.
+    let color = getComputedStyle(canvas).color;
 
     const draw = (): void => {
       ctx.clearRect(0, 0, width, height);
-      // The canvas's own text colour is --dot, already resolved for the current mode.
-      ctx.fillStyle = getComputedStyle(canvas).color;
+      ctx.fillStyle = color;
       for (const d of dots) {
         ctx.globalAlpha = d.a;
         ctx.beginPath();
@@ -76,9 +77,15 @@ export function Particles(): JSX.Element {
       frame = requestAnimationFrame(tick);
     };
 
+    // Read on a mode change only, not on every frame.
+    const recolor = (): void => {
+      color = getComputedStyle(canvas).color;
+      draw();
+    };
+
     size();
     run();
-    const themed = new MutationObserver(draw);
+    const themed = new MutationObserver(recolor);
     themed.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],
@@ -86,14 +93,14 @@ export function Particles(): JSX.Element {
     window.addEventListener("resize", size);
     document.addEventListener("visibilitychange", run);
     motion.addEventListener("change", run);
-    scheme.addEventListener("change", draw);
+    scheme.addEventListener("change", recolor);
     return () => {
       cancelAnimationFrame(frame);
       themed.disconnect();
       window.removeEventListener("resize", size);
       document.removeEventListener("visibilitychange", run);
       motion.removeEventListener("change", run);
-      scheme.removeEventListener("change", draw);
+      scheme.removeEventListener("change", recolor);
     };
   }, []);
 
