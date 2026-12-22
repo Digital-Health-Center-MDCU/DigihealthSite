@@ -44,6 +44,21 @@ test("every skill, command and subagent has a description", () => {
   }
 });
 
+// A floating tag can move, and old actions/checkout cannot fetch this SHA-256 repo.
+test("every workflow action is pinned to a commit hash", () => {
+  const dir = join(root, ".github/workflows");
+  for (const name of readdirSync(dir)) {
+    const lines = readFileSync(join(dir, name), "utf8").split("\n");
+    for (const line of lines.filter((l) => /^\s*-?\s*uses:/.test(l))) {
+      assert.match(
+        line,
+        /uses: [\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+/,
+        `${name}: ${line.trim()}`,
+      );
+    }
+  }
+});
+
 test("AGENTS.md lists the commands in package.json", () => {
   const agents = readFileSync(join(root, "AGENTS.md"), "utf8");
   const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
