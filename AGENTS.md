@@ -7,7 +7,7 @@ Audience: prospective students, current students and faculty.
 
 ## Current state
 
-No site code yet, and the site's stack is not chosen. The repo holds planning scaffolding and its own checks:
+No site code yet. The stack is chosen (Next.js) but not installed. Product facts (audience, positioning, languages, constraints) are in `PRODUCT.md`. The repo holds planning scaffolding and its own checks:
 
 - `openspec/` — spec-driven change proposals (`changes/`) and accepted specs (`specs/`).
 - `brain/` and `BRAIN.md` — the Project Brain: durable decisions, requirements and constraints.
@@ -16,6 +16,7 @@ No site code yet, and the site's stack is not chosen. The repo holds planning sc
 - `test/` — tests that guard the agent setup.
 - `tests/` — e2e tests (web). They need a running site, so they do not run yet.
 - `docs/` — the workflow graph and design notes.
+- `legacy-site/` — a mirror of the old site (digihealth.md.chula.ac.th), taken 2026-12-22, as source material for the revamp: `mirror/` (pages and assets as served), `text/` (plain text per page), `inventory.json` (one row per URL). Read-only reference; re-create it with `node scripts/scrape-legacy-site.mjs`.
 - `CONTRIBUTING.md` — setup and workflow for people.
 
 ## Build and test commands
@@ -28,8 +29,8 @@ No site code yet, and the site's stack is not chosen. The repo holds planning sc
 - `pnpm run check` — all three checks. Run it before calling work done.
 - `pnpm run test:e2e` — e2e tests. Needs a running site at `APP_URL`.
 
-There is no build or dev server yet. When the site's stack is chosen, record the decision in the
-brain and add its commands here in the same change. Do not guess commands.
+There is no build or dev server yet. When Next.js is installed, add its commands here in the same
+change. Do not guess commands.
 
 ## Conventions
 

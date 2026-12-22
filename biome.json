@@ -12,7 +12,8 @@
       "!brain",
       "!graft",
       "!openspec",
-      "!**/*.md"
+      "!**/*.md",
+      "!legacy-site"
     ]
   },
   "linter": {
