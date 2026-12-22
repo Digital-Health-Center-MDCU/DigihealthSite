@@ -45,16 +45,46 @@ test("every skill, command and subagent has a description", () => {
 });
 
 // A floating tag can move, and old actions/checkout cannot fetch this SHA-256 repo.
+/** @param {string} line @returns {string | null} what is wrong with a workflow line, if anything */
+function actionProblem(line) {
+  if (/^\s*#/.test(line) || !/\buses"?\s*:/.test(line)) return null;
+  const pin = line.match(
+    /uses: ([\w./-]+)@[0-9a-f]{40} # v(\d+)\.(\d+)\.(\d+)/,
+  );
+  if (!pin) return "not pinned to a commit hash";
+  const [, action, major, minor, patch] = pin;
+  const version = Number(major) * 1e6 + Number(minor) * 1e3 + Number(patch);
+  if (action === "actions/checkout" && version < 6_000_003)
+    return "actions/checkout is older than v6.0.3";
+  return null;
+}
+
+test("a workflow line with an unpinned or too-old action is flagged", () => {
+  const hash = "3d3c42e5aac5ba805825da76410c181273ba90b1";
+  assert.equal(
+    actionProblem(`      - uses: actions/checkout@${hash} # v7.0.1`),
+    null,
+  );
+  assert.equal(
+    actionProblem(`      - uses: actions/checkout@${hash} # v6.0.3`),
+    null,
+  );
+  assert.equal(
+    actionProblem("        # uses: some/action@<sha>  # v2.x.x"),
+    null,
+  );
+  assert.ok(actionProblem("      - uses: actions/setup-node@v4"));
+  assert.ok(actionProblem("      - {uses: actions/checkout@v5}"));
+  assert.ok(actionProblem('      - "uses": actions/checkout@v5'));
+  assert.ok(actionProblem(`      - uses: actions/checkout@${hash} # v4.2.2`));
+  assert.ok(actionProblem(`      - uses: actions/checkout@${hash} # v6.0.2`));
+});
+
 test("every workflow action is pinned to a commit hash", () => {
   const dir = join(root, ".github/workflows");
   for (const name of readdirSync(dir)) {
-    const lines = readFileSync(join(dir, name), "utf8").split("\n");
-    for (const line of lines.filter((l) => /^\s*-?\s*uses:/.test(l))) {
-      assert.match(
-        line,
-        /uses: [\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+/,
-        `${name}: ${line.trim()}`,
-      );
+    for (const line of readFileSync(join(dir, name), "utf8").split("\n")) {
+      assert.equal(actionProblem(line), null, `${name}: ${line.trim()}`);
     }
   }
 });
