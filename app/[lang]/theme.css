@@ -56,3 +56,10 @@
   color: var(--dot);
   pointer-events: none;
 }
+
+/* The mode change is a slow cross-fade of the whole page (started in theme-switch.tsx). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}

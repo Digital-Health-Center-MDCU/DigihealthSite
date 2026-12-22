@@ -26,6 +26,8 @@ const HOLD_MS = 3000;
 function rasterise(lines: string[], layout: StandLayout, family: string): Mask {
   const width = layout.cols * SCALE;
   const height = layout.rows * SCALE;
+  // The stand has no size while its page is leaving (a language switch); reading an empty bitmap throws.
+  if (!width || !height) return [];
   const scratch = document.createElement("canvas");
   scratch.width = width;
   scratch.height = height;

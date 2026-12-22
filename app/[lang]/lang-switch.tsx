@@ -24,6 +24,8 @@ export function LangSwitch({
           hrefLang={code}
           lang={code}
           aria-current={lang === code ? "true" : undefined}
+          // The same page in the other language: stay where the reader is.
+          scroll={false}
         >
           {name}
         </Link>

@@ -231,7 +231,7 @@ One fixed canvas behind every page (`app/[lang]/particles.tsx`, maths in `partic
 - **Accessibility:** hidden from assistive technology, no pointer events.
 
 ### Mode button
-A 44px icon button at the end of the header (`app/[lang]/theme-switch.tsx`): a moon offers dark, a sun offers light, each with a hidden text label. CSS shows the one for the current mode, so the button is right before any script runs.
+A 44px icon button at the end of the header (`app/[lang]/theme-switch.tsx`): a moon offers dark, a sun offers light, each with a hidden text label. CSS shows the one for the current mode, so the button is right before any script runs. The change is a 0.6s cross-fade of the whole page (a view transition); it is instant under `prefers-reduced-motion` and in browsers without view transitions.
 
 ## Do's and Don'ts
 

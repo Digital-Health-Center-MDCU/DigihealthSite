@@ -90,7 +90,7 @@ img {
   position: absolute;
   left: var(--gutter);
   top: -4rem;
-  z-index: 2;
+  z-index: 11; /* above the sticky header (10), or the focused link is hidden under it */
   padding: 0.75rem 1rem;
   background: var(--ink);
   color: var(--paper);

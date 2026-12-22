@@ -62,7 +62,13 @@ export function ThemeSwitch({
     const next = shown === "dark" ? "light" : "dark";
     // Going back to what the device asks for clears the choice, so the page follows the device again.
     const choice = next === system ? null : next;
-    apply(choice);
+    // A slow cross-fade where the browser can do it and the visitor allows motion; an instant switch otherwise.
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !still) {
+      document.startViewTransition(() => apply(choice));
+    } else {
+      apply(choice);
+    }
     try {
       if (choice) localStorage.setItem(KEY, choice);
       else localStorage.removeItem(KEY);
