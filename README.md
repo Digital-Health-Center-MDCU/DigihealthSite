@@ -1,26 +1,90 @@
 # DigihealthSite
 
-Main website for the Master of Science Program in Digital and AI Technologies in Health Systems.
+The official website of the **Master of Science Program in Digital and AI Technologies in Health
+Systems** (Interdisciplinary Program), Chulalongkorn University, run by the Digital Health Center,
+Faculty of Medicine. It serves prospective students, current students and faculty, in Thai and
+English.
 
-## Status
+## Contents
 
-There is no site code yet, and the site's stack and hosting are not chosen. This repository
-holds the project's tooling: the checks, the CI, and the setup that people and coding agents
-work with.
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [Development tooling](#development-tooling)
+- [How we work](#how-we-work)
+- [What CI checks](#what-ci-checks)
 
-## Quick start
+## Features
+
+- **Bilingual.** Every page exists in Thai (`/th`) and English (`/en`); `/` redirects to `/th`.
+  The English copy is type-checked against the Thai copy, so a missing translation fails the build.
+- **Program home page.** The program, its curriculum, committee and frequently asked questions.
+- **Student work.** One article page per project at `/<lang>/work/<slug>`.
+- **Light and dark mode.** Follows the device setting, with a button to pin either mode.
+- **Accessible by default.** Semantic HTML, keyboard navigation, a skip link, and motion that
+  stops when the visitor asks for reduced motion.
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | [Next.js](https://nextjs.org) 16 (App Router) with [React](https://react.dev) 19 |
+| Language | [TypeScript](https://www.typescriptlang.org), strict mode |
+| Styling | Plain CSS with design tokens in `app/globals.css`; no CSS framework |
+| Lint and format | [Biome](https://biomejs.dev) |
+| Tests | Node's test runner (unit) and [e2e](https://github.com/e2e-inc/e2e) (browser) |
+| Package manager | [pnpm](https://pnpm.io), version pinned in `package.json` |
+
+Hosting has not been chosen yet.
+
+## Getting started
 
 You need [Node.js](https://nodejs.org) 24 (pinned in `.nvmrc`) and [pnpm](https://pnpm.io). Run
 `corepack enable` once and the pnpm version pinned in `package.json` is used.
 
 ```bash
-pnpm install     # installs the tools and the pre-commit hook
-pnpm run check   # lint, typecheck and tests
+pnpm install     # installs the dependencies and the pre-commit hook
+pnpm run dev     # starts the site at http://localhost:3000
 ```
 
 New here? Read [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents start at [AGENTS.md](AGENTS.md).
 
-## Our stack
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `pnpm run dev` | Starts the development server at http://localhost:3000. |
+| `pnpm run build` | Builds the site for production. |
+| `pnpm run start` | Serves the production build. |
+| `pnpm run check` | Runs lint, typecheck and the unit tests. Run it before opening a pull request. |
+| `pnpm run lint` | Checks lint and formatting with Biome. |
+| `pnpm run format` | Formats the files with Biome. |
+| `pnpm run typecheck` | Type-checks with TypeScript. |
+| `pnpm test` | Runs the unit tests. |
+| `pnpm run test:e2e` | Runs the browser tests. Needs the site running at `APP_URL` (default http://localhost:3000). |
+
+## Project structure
+
+```text
+app/
+  globals.css        design tokens, base styles, header and footer
+  [lang]/            the pages, one tree for both languages
+    dictionaries/    all site copy: th.ts and en.ts
+    work/            student work articles
+public/              logos, photos and article images
+test/                unit tests
+tests/               browser (e2e) tests
+openspec/            change proposals and accepted specs
+brain/               the Project Brain: lasting decisions and constraints
+docs/                the workflow graph and design notes
+```
+
+Product facts are in [PRODUCT.md](PRODUCT.md) and the design system is in [DESIGN.md](DESIGN.md).
+Program facts (curriculum, fees, dates, faculty) come from the program owner and are never guessed.
+
+## Development tooling
 
 ### In the repository
 
@@ -35,7 +99,7 @@ are in the repository but their command-line tools are separate; see
 | [TypeScript](https://www.typescriptlang.org) | Type-checks in strict mode, no emit (`pnpm run typecheck`). | Catches mistakes before the code runs. |
 | Node's test runner | Runs the tests in `test/` (`pnpm test`). | Built into Node, so there is no test framework to install. |
 | [Lefthook](https://lefthook.dev) | Runs lint, typecheck and tests before every commit. | A broken change is stopped on your machine, not in review. |
-| [e2e](https://github.com/e2e-inc/e2e) | End-to-end tests for the web (`pnpm run test:e2e`). | Ready for when the site exists. It needs a running site, so nothing runs yet. |
+| [e2e](https://github.com/e2e-inc/e2e) | Browser tests for the site (`pnpm run test:e2e`). | The pages are checked the way a visitor uses them. |
 | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Holds change proposals and accepted specs in `openspec/`. | A feature is agreed in writing before it is built. |
 | [Project Brain](https://github.com/mindmuxai/brain.md) | Keeps lasting decisions, requirements and limits in `brain/`. See `BRAIN.md`. | The reasons behind the project survive after the chat that produced them. |
 | [Trail](https://github.com/trailhq/Trail-Code) | Keeps what coding sessions worked out in `.trail/learnings/`. | The next session, yours or a teammate's, does not dig for the same answer again. |
@@ -54,7 +118,7 @@ are in the repository but their command-line tools are separate; see
 | CI (`.github/workflows/ci.yml`) | Runs the checks below on every pull request and every push to `main`. | Every change is checked the same way, on a clean machine. |
 | [Dependabot](https://docs.github.com/code-security/dependabot) | Opens a weekly pull request for package and GitHub Actions updates. | Dependencies do not quietly fall behind. |
 | [PR Lens](https://prlens.dev) | Comments on each pull request with a map of the change and a code review. | A reviewer understands the change before reading the diff. |
-| [React Doctor](https://github.com/millionco/react-doctor) | Scans React code for security, performance and correctness problems. | Ready for when the site has React code. Until then it has nothing to scan. |
+| [React Doctor](https://github.com/millionco/react-doctor) | Scans React code for security, performance and correctness problems. | Problems in the components are caught before review. |
 
 ### Claude Code plugins the maintainers use
 
@@ -80,7 +144,7 @@ Skills and tools used on this repository alongside those plugins:
 | Tool | What it does | Why we use it |
 | --- | --- | --- |
 | [answer-me-with-html](https://github.com/QingYunA/answer-me-with-html) | Turns an answer into a one-page visual explainer. | It drew the workflow graph below. |
-| [security-audit](https://github.com/cloudflare/security-audit-skill) | Multi-phase security review with verified findings. | For security reviews once there is code to review. |
+| [security-audit](https://github.com/cloudflare/security-audit-skill) | Multi-phase security review with verified findings. | For security reviews of the site code. |
 | graphify | Turns code and documents into a knowledge graph. | For questions about how the codebase fits together. |
 | [100x](https://github.com/DeadInternetStudios/100x-engineer-skill) | Runs a brief through to a reviewed prototype. | Used to set the model roles for this project. |
 | Context7 | Fetches current library documentation. | The agent reads today's docs instead of relying on memory. |
