@@ -1,0 +1,3 @@
+# lefthook needs its install script to set up the pre-commit hook.
+allowBuilds:
+  lefthook: true

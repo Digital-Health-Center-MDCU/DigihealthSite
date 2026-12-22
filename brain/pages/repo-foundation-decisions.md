@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [ci, onboarding, e2e, deploy]
 created: "2026-12-22T15:04:03"
-updated: "2026-12-22T15:11:01"
+updated: "2026-12-22T15:51:32"
 ---
 
 <!-- compiled_truth -->
@@ -28,4 +28,10 @@ updated: "2026-12-22T15:11:01"
   kind: decision
   summary: "Filled in the decisions: the page was created with an empty body"
   source: "review of PR #2, 2026-12-22"
+  affects: [repo-foundation-decisions]
+
+- time: 2026-12-22T15:51:32
+  kind: decision
+  summary: "pnpm is the project's package manager (owner's choice, 2026-12-22), replacing npm. Version pinned in package.json packageManager; CI enables it through corepack; lefthook's install script is allowed in pnpm-workspace.yaml."
+  source: "owner, chat 2026-12-22"
   affects: [repo-foundation-decisions]

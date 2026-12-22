@@ -175,3 +175,4 @@ vite.config.ts.timestamp-*
 .claude/sessions/
 .claude/state/
 .claude/settings.local.json
+.briefproof/

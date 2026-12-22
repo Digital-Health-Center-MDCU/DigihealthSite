@@ -20,13 +20,13 @@ No site code yet, and the site's stack is not chosen. The repo holds planning sc
 
 ## Build and test commands
 
-- `npm install` — install tools and the pre-commit hook (lefthook).
-- `npm test` — run the tests (`node --test`).
-- `npm run lint` — Biome lint and format check.
-- `npm run format` — Biome format, writes files.
-- `npm run typecheck` — TypeScript, strict, no emit.
-- `npm run check` — all three checks. Run it before calling work done.
-- `npm run test:e2e` — e2e tests. Needs a running site at `APP_URL`.
+- `pnpm install` — install tools and the pre-commit hook (lefthook). pnpm is the package manager; do not use npm or yarn here.
+- `pnpm test` — run the tests (`node --test`).
+- `pnpm run lint` — Biome lint and format check.
+- `pnpm run format` — Biome format, writes files.
+- `pnpm run typecheck` — TypeScript, strict, no emit.
+- `pnpm run check` — all three checks. Run it before calling work done.
+- `pnpm run test:e2e` — e2e tests. Needs a running site at `APP_URL`.
 
 There is no build or dev server yet. When the site's stack is chosen, record the decision in the
 brain and add its commands here in the same change. Do not guess commands.

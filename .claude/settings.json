@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path // empty' | xargs -I{} npx biome format --write --no-errors-on-unmatched {} || exit 0",
+            "command": "jq -r '.tool_input.file_path // empty' | xargs -I{} pnpm exec biome format --write --no-errors-on-unmatched {} || exit 0",
             "timeout": 20
           }
         ]
