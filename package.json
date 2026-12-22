@@ -20,5 +20,8 @@
     "e2e": "^0.26.1",
     "lefthook": "^2.3.3",
     "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

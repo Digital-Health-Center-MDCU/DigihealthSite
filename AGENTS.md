@@ -14,6 +14,9 @@ No site code yet, and the site's stack is not chosen. The repo holds planning sc
 - `.trail/` — Trail learnings and code map.
 - `.claude/` — Claude Code settings, rules, skills, commands and subagents.
 - `test/` — tests that guard the agent setup.
+- `tests/` — e2e tests (web). They need a running site, so they do not run yet.
+- `docs/` — the workflow graph and design notes.
+- `CONTRIBUTING.md` — setup and workflow for people.
 
 ## Build and test commands
 
@@ -23,6 +26,7 @@ No site code yet, and the site's stack is not chosen. The repo holds planning sc
 - `npm run format` — Biome format, writes files.
 - `npm run typecheck` — TypeScript, strict, no emit.
 - `npm run check` — all three checks. Run it before calling work done.
+- `npm run test:e2e` — e2e tests. Needs a running site at `APP_URL`.
 
 There is no build or dev server yet. When the site's stack is chosen, record the decision in the
 brain and add its commands here in the same change. Do not guess commands.
