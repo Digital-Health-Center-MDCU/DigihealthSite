@@ -23,7 +23,9 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents start at [AGENT
 
 ### In the repository
 
-You get all of these when you clone and run `npm install`.
+The npm tools install with `npm install`. For OpenSpec, the Project Brain and Trail, the files
+are in the repository but their command-line tools are separate; see
+[CONTRIBUTING.md](CONTRIBUTING.md#optional-tools).
 
 | Tool | What it does here | Why we use it |
 | --- | --- | --- |
@@ -41,7 +43,7 @@ You get all of these when you clone and run `npm install`.
 | `modern-web-guidance` skill | Current web platform guidance from the Chrome team. | Site code follows today's HTML, CSS and browser APIs, not outdated habits. |
 | `e2e` skill | Teaches an agent to write and run e2e tests. | Tests are written the way the tool expects. |
 | `content-reviewer` subagent | Flags any claim about the program that has no source from the owner. | Curriculum, fees, dates and faculty are never guessed. |
-| Superpowers Flow (`.claude/open-effort.json`) | Sets the stages for larger changes: brainstorm, plan, build, review, finish. | Bigger changes get a design and a review, not just code. |
+| Superpowers Flow (`.claude/open-effort.json`) | Sets the stages for larger changes: brainstorm, plan, build, review, finish. It only takes effect with the superpowers and open-effort plugins listed below. | Bigger changes get a design and a review, not just code. |
 
 ### On GitHub
 
@@ -106,10 +108,14 @@ workflow changes.
 | `secrets` | gitleaks over the full history |
 | `workflows` | actionlint on the workflow files |
 
-Every action is pinned to a commit hash, and the workflows have read-only permissions.
+Every action is pinned to a commit hash. The CI and e2e workflows have read-only permissions.
+React Doctor can also write comments and statuses on pull requests, so its npm version is pinned
+in `.github/workflows/react-doctor.yml`.
 
 This is a private repository on GitHub's free plan, so a failing check **cannot block a merge**.
 Do not merge on red.
 
-The repository uses Git's SHA-256 commit format. `actions/checkout` must stay at v6.0.3 or newer;
-a test in `test/harness.test.mjs` fails if a workflow uses an unpinned action.
+The repository uses Git's SHA-256 commit format, so `actions/checkout` must stay at v6.0.3 or newer.
+A test in `test/harness.test.mjs` fails if a workflow uses an unpinned action or an older checkout.
+Dependabot updates the pinned actions, but not the gitleaks and actionlint images in `ci.yml`;
+bump those by hand.

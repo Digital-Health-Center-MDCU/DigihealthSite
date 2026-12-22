@@ -51,6 +51,20 @@ so do not merge on red.
 - **A feature proposal** goes in `openspec/changes/`.
 - **Something a session worked out the hard way** goes in `.trail/learnings/`, through `trail note`.
 
+## Optional tools
+
+`npm install` gives you everything the checks need. These command-line tools are separate, and
+you only need them for the steps that name them:
+
+| Tool | Needed for | Install |
+| --- | --- | --- |
+| OpenSpec | Writing a change proposal | `npm install -g @fission-ai/openspec` |
+| Trail | Saving a learning with `trail note` | `npm install -g @trailhq/trail-code` |
+| `brain` CLI | Recording a decision in `brain/` | It ships with the brain skills for coding agents; see `BRAIN.md`. |
+
+If you do not have a tool, do not edit its files by hand. Describe the decision or proposal in
+your pull request and ask a maintainer to record it.
+
 ## For coding agents
 
 Read `AGENTS.md` first. It holds the project overview, the commands and the conventions.
