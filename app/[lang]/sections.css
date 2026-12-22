@@ -39,12 +39,14 @@ h2 {
 
 .facts dd {
   max-width: 62ch;
+  text-wrap: pretty;
 }
 
 .courses,
-.electives,
+.people,
 .work-list {
-  list-style: none;
+  /* An empty string, not none: Safari keeps announcing the list. */
+  list-style-type: "";
 }
 
 .courses li,
@@ -58,41 +60,119 @@ h2 {
   line-height: 1.45;
 }
 
-/* One blue card per row, sitting on the graph paper. */
+/* One blue card per row. */
 .courses li::before,
 .work-list li::before {
   content: "";
   width: var(--step);
   height: var(--step);
   margin-top: 0.2em;
-  background: var(--blue);
+  background: var(--accent);
 }
 
 .courses {
   margin-bottom: 2.5rem;
 }
 
-.electives {
-  color: var(--muted);
+.courses li {
+  padding: 0.25rem 0;
+}
+
+.courses li::before {
+  margin-top: 0.75rem;
+}
+
+.faq .fold {
   border-top: 1px solid var(--rule);
-  padding-top: 0.875rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
 }
 
-.electives li {
-  display: inline;
+.faq summary {
+  padding: 0.5rem 0;
+  font-weight: 600;
 }
 
-.electives li:not(:last-child)::after {
-  content: " · ";
+/* Committee: a square portrait, then the name over the position. */
+.people li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.people strong {
+  display: block;
+  font-weight: 600;
+}
+
+.people p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+/* Rows that open on tap: course descriptions and FAQ answers. */
+.fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus drawn from two bars; the upright bar goes when the row is open. */
+.fold summary::after {
+  content: "";
+  flex: none;
+  width: var(--step);
+  height: var(--step);
+  background:
+    linear-gradient(var(--accent) 0 0) center / 100% 2px no-repeat,
+    linear-gradient(var(--accent) 0 0) center / 2px 100% no-repeat;
+}
+
+.fold[open] summary::after {
+  background-size:
+    100% 2px,
+    2px 0;
+}
+
+.fold summary:hover {
+  color: var(--accent);
+}
+
+.fold > p,
+.fold > ul {
+  max-width: 62ch;
+  padding-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.fold > ul {
+  padding-left: 1.25rem;
+}
+
+.fold li + li {
+  margin-top: 0.5rem;
+}
+
+.label.sub {
+  margin-top: 2.5rem;
 }
 
 .photo {
   position: relative;
   margin-top: 2rem;
-}
-
-#work .photo {
-  margin: 0 0 1.5rem;
 }
 
 .photo .pin {
@@ -103,6 +183,10 @@ h2 {
 
 .note {
   max-width: 62ch;
+  margin-top: 1.25rem;
+}
+
+.note + .facts {
   margin-top: 1.25rem;
 }
 
@@ -184,7 +268,7 @@ h2 {
 
   .section-head {
     position: sticky;
-    top: 2rem;
+    top: 6rem;
     align-self: start;
   }
 }

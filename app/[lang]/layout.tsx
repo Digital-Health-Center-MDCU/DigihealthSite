@@ -5,7 +5,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { JSX, ReactNode } from "react";
 import "../globals.css";
+import "./theme.css";
 import { dictionaries, hasLocale, locales } from "./dictionaries";
+import { LangSwitch } from "./lang-switch";
+import { Particles } from "./particles";
+import { ThemeScript, ThemeSwitch } from "./theme-switch";
 
 const anuphan = Anuphan({
   subsets: ["thai", "latin"],
@@ -44,16 +48,21 @@ export default async function LangLayout({
   if (!hasLocale(lang)) notFound();
   const t = dictionaries[lang];
   const links = [
-    ["#program", t.nav.program],
-    ["#courses", t.nav.courses],
-    ["#format", t.nav.format],
-    ["#work", t.nav.work],
-    ["#admission", t.nav.admission],
+    [`/${lang}#program`, t.nav.program],
+    [`/${lang}#courses`, t.nav.courses],
+    [`/${lang}#format`, t.nav.format],
+    [`/${lang}#committee`, t.nav.committee],
+    [`/${lang}#work`, t.nav.work],
+    [`/${lang}#faq`, t.nav.faq],
+    [`/${lang}#admission`, t.nav.admission],
   ];
 
   return (
-    <html lang={lang} className={anuphan.variable}>
+    // The inline script may set data-theme on <html> before React hydrates.
+    <html lang={lang} className={anuphan.variable} suppressHydrationWarning>
       <body>
+        <ThemeScript />
+        <Particles />
         <a className="skip" href="#main">
           {t.nav.skip}
         </a>
@@ -74,24 +83,8 @@ export default async function LangLayout({
               </a>
             ))}
           </nav>
-          <nav className="lang" aria-label={t.nav.language}>
-            <Link
-              href="/th"
-              hrefLang="th"
-              lang="th"
-              aria-current={lang === "th" ? "true" : undefined}
-            >
-              ไทย
-            </Link>
-            <Link
-              href="/en"
-              hrefLang="en"
-              lang="en"
-              aria-current={lang === "en" ? "true" : undefined}
-            >
-              EN
-            </Link>
-          </nav>
+          <LangSwitch lang={lang} label={t.nav.language} />
+          <ThemeSwitch toDark={t.nav.toDark} toLight={t.nav.toLight} />
         </header>
         <main id="main">{children}</main>
         <footer className="site-footer">

@@ -56,11 +56,11 @@ From the old site; the owner must confirm each point before it is published agai
 - Program name, English: Master of Science Program in Digital and AI Technologies in Health Systems (Interdisciplinary Program)
 - Short name in use on the old site: Digihealth.
 - Parent institutions: Faculty of Medicine and Faculty of Engineering, Chulalongkorn University. Whether their identity guidelines bind this site is not confirmed.
-- Existing logo files are in the mirror under `legacy-site/mirror/digihealth.md.chula.ac.th/wp-content/uploads/2025/04/` (`logo-main.png`, `logo.png`, `MDCU-Logo-300x300-1.png`). Which are current and approved is not confirmed.
+- The logo files in use are in `public/brand/`. They came from the old site's uploads (`wp-content/uploads/2025/04/`: `logo-main.png`, `logo.png`, `MDCU-Logo-300x300-1.png`). Which are current and approved is not confirmed.
 
 ## Evidence on Hand
 
-- `legacy-site/`: a full mirror of the old site taken 2026-12-22. `text/` has the copy of 147 pages, `mirror/` has 707 PNG and 244 JPEG images, 30 videos and 4 PDFs, and `inventory.json` indexes every URL.
+- `legacy-site/` was a full mirror of the old site taken 2026-12-22. The owner removed it from the repo on 2026-12-23; it remains in git history (last present in commit `07cafa5`) and `node scripts/scrape-legacy-site.mjs` re-creates it while the old site is online. `text/` has the copy of 147 pages, `mirror/` has 707 PNG and 244 JPEG images, 30 videos and 4 PDFs, and `inventory.json` indexes every URL.
 - Real content there: program description, committee members and titles, course names and descriptions, admission schedule and eligibility, student work, student life, news of student achievements, partner logos.
 - The mirror includes uploaded files that no page linked to. A file being there does not mean the old site showed it.
 - Not on hand, and not to be invented: fees, testimonials, graduate outcomes, rankings, enrolment numbers.

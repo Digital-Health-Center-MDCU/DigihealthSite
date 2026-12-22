@@ -7,10 +7,10 @@ Audience: prospective students, current students and faculty.
 
 ## Current state
 
-The site is a Next.js 16 app (App Router, React 19) in `app/`. So far it has one page, the home page, in Thai (`/th`) and English (`/en`); `/` redirects to `/th`. Product facts (audience, positioning, languages, constraints) are in `PRODUCT.md`. The repo also holds planning scaffolding and its own checks:
+The site is a Next.js 16 app (App Router, React 19) in `app/`. It has the home page in Thai (`/th`) and English (`/en`), and one article page per student work item at `/<lang>/work/<slug>`; `/` redirects to `/th`. Article text and images are in `app/[lang]/work/` (`articles.ts`, `articles-th.ts`, `articles-en.ts`) and `public/work/`. Product facts (audience, positioning, languages, constraints) are in `PRODUCT.md`. The repo also holds planning scaffolding and its own checks:
 
 - `app/[lang]/` — the pages. `dictionaries/th.ts` and `en.ts` hold all copy; `en.ts` is typed against `th.ts`, so a missing key fails the type check.
-- `app/globals.css` — the design tokens, base styles, header and footer (plain CSS, no framework). Home page styles are in `app/[lang]/hero.css` and `app/[lang]/sections.css`.
+- `app/globals.css` — the design tokens, base styles, header and footer (plain CSS, no framework). Colours are light and dark pairs; `app/[lang]/theme.css`, `theme-switch.tsx` and `particles.tsx` hold the mode button and the dot-field background. Home page styles are in `app/[lang]/hero.css` and `app/[lang]/sections.css`; the sections below the hero are components in `app/[lang]/sections.tsx`.
 - `public/` — logos and photos taken from the old site.
 - `openspec/` — spec-driven change proposals (`changes/`) and accepted specs (`specs/`).
 - `brain/` and `BRAIN.md` — the Project Brain: durable decisions, requirements and constraints.
@@ -19,7 +19,7 @@ The site is a Next.js 16 app (App Router, React 19) in `app/`. So far it has one
 - `test/` — tests that guard the agent setup.
 - `tests/` — e2e tests (web). They need a running site, so they do not run yet.
 - `docs/` — the workflow graph and design notes.
-- `legacy-site/` — a mirror of the old site (digihealth.md.chula.ac.th), taken 2026-12-22, as source material for the revamp: `mirror/` (pages and assets as served), `text/` (plain text per page), `inventory.json` (one row per URL). Read-only reference; re-create it with `node scripts/scrape-legacy-site.mjs`.
+- `legacy-site/` — removed by the owner on 2026-12-23. It was a mirror of the old site (digihealth.md.chula.ac.th), taken 2026-12-22, and the source of every program fact on the new site. It is still in git history (last present in commit `07cafa5`); `node scripts/scrape-legacy-site.mjs` re-creates it while the old site is online. The images the new site uses are already in `public/`.
 - `CONTRIBUTING.md` — setup and workflow for people.
 
 ## Build and test commands

@@ -35,5 +35,8 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "web-agent-testers@web-agent-testers": true
   }
 }

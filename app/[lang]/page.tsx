@@ -1,48 +1,21 @@
 import "./hero.css";
 import "./sections.css";
+import "./work/entries.css";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { JSX } from "react";
 import { CardStand } from "./card-stand";
+import { dictionaries, hasLocale } from "./dictionaries";
 import {
-  dictionaries,
-  electiveCourses,
-  hasLocale,
-  requiredCourses,
-} from "./dictionaries";
-
-interface Fact {
-  term: string;
-  desc: string;
-}
-
-function FactList({ items }: { items: Fact[] }): JSX.Element {
-  return (
-    <dl className="facts">
-      {items.map(({ term, desc }) => (
-        <div key={term}>
-          <dt>{term}</dt>
-          <dd>{desc}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-function SectionHead({
-  title,
-  lead,
-}: {
-  title: string;
-  lead: string;
-}): JSX.Element {
-  return (
-    <div className="section-head">
-      <h2>{title}</h2>
-      <p>{lead}</p>
-    </div>
-  );
-}
+  Audience,
+  Careers,
+  Committee,
+  CourseList,
+  FactList,
+  Faq,
+  SectionHead,
+  Work,
+} from "./sections";
 
 export default async function HomePage({
   params,
@@ -85,24 +58,25 @@ export default async function HomePage({
 
       <section className="section" id="program">
         <SectionHead title={t.program.title} lead={t.program.lead} />
-        <FactList items={t.program.facts} />
+        <div>
+          <FactList items={t.program.facts} />
+          {t.program.why.map((paragraph) => (
+            <p className="note" key={paragraph}>
+              {paragraph}
+            </p>
+          ))}
+        </div>
       </section>
+
+      <Audience t={t} />
 
       <section className="section" id="courses">
         <SectionHead title={t.courses.title} lead={t.courses.lead} />
         <div>
           <h3 className="label">{t.courses.requiredLabel}</h3>
-          <ul className="courses" lang="en">
-            {requiredCourses.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
+          <CourseList items={t.courses.required} />
           <h3 className="label">{t.courses.electiveLabel}</h3>
-          <ul className="electives" lang="en">
-            {electiveCourses.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
+          <CourseList items={t.courses.electives} />
         </div>
       </section>
 
@@ -123,26 +97,13 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section className="section" id="work">
-        <SectionHead title={t.work.title} lead={t.work.lead} />
-        <div>
-          <figure className="photo">
-            <Image
-              src="/photos/mamamate-team.jpg"
-              alt={t.work.photoAlt}
-              width={1600}
-              height={900}
-              sizes="(min-width: 62.5rem) 52vw, 100vw"
-            />
-            <figcaption className="pin">{t.work.photoCaption}</figcaption>
-          </figure>
-          <ul className="work-list">
-            {t.work.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Careers t={t} />
+
+      <Committee t={t} />
+
+      <Work t={t} lang={lang} />
+
+      <Faq t={t} />
 
       <section className="section admission" id="admission">
         <SectionHead title={t.admission.title} lead={t.admission.lead} />

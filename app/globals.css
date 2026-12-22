@@ -1,16 +1,36 @@
-/* Card-stunt world: white graph paper, square cards in the logo's blue and grey, light type. */
+/* Card-stunt world: square cards in the logo's blue and grey over a quiet field of dots, light type. */
+/* Each colour is a light and dark pair; the mode follows the device unless html[data-theme] pins it. */
 :root {
-  --paper: #fff;
-  --grid: #eef0f7;
-  --ink: #14163a;
-  --muted: #4b5070;
+  color-scheme: light dark;
   --blue: #2e38ff;
   --blue-deep: #1f28d1;
   --grey: #4a4a4a;
   --pale: #dce0ff;
-  --rule: #d0d4e4;
   --gutter: clamp(1.25rem, 9.17vw, 8.25rem);
-  --step: 1.25rem; /* one square of the graph paper */
+  --step: 1.25rem; /* one card */
+}
+
+/* The pairs are declared again on the header and footer, which stay light in dark mode: */
+/* the build fixes each pair where it is declared, so inheriting from :root would pass down the dark value. */
+:root,
+.site-header,
+.site-footer {
+  --paper: light-dark(#fff, #0b0d24);
+  --ink: light-dark(#14163a, #eef0ff);
+  --muted: light-dark(#4b5070, #a9aecf);
+  --rule: light-dark(#d0d4e4, #2a2e55);
+  /* Blue as text, icon or outline on the page ground: the logo blue is too dim on navy. */
+  --accent: light-dark(#2e38ff, #9aa0ff);
+  /* The particle field, read by particles.tsx. */
+  --dot: light-dark(rgb(46 56 255 / 0.55), rgb(154 160 255 / 0.6));
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 *,
@@ -22,7 +42,8 @@
 }
 
 html {
-  scroll-padding-top: 1.5rem;
+  /* Clears the sticky header: 7.5rem on phones (two rows), 5.5rem from 62.5rem (one row). */
+  scroll-padding-top: 7.5rem;
 }
 
 body {
@@ -31,10 +52,6 @@ body {
   line-height: 1.65;
   color: var(--ink);
   background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: var(--step) var(--step);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-variant-numeric: tabular-nums;
@@ -46,7 +63,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -73,10 +90,10 @@ img {
   position: absolute;
   left: var(--gutter);
   top: -4rem;
-  z-index: 2;
+  z-index: 11; /* above the sticky header (10), or the focused link is hidden under it */
   padding: 0.75rem 1rem;
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 
 .skip:focus {
@@ -85,11 +102,18 @@ img {
 
 /* Header */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 1.5rem;
+  /* Tight on phones, so logo, languages and the mode button share one row down to 320px. */
+  gap: 0 0.25rem;
   padding: 0 var(--gutter);
+  /* Always a white bar, so the logo is shown as it is in dark mode too. */
+  color-scheme: light;
+  color: var(--ink);
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
@@ -107,7 +131,9 @@ img {
 .site-nav {
   order: 3;
   display: flex;
-  flex-wrap: wrap;
+  /* One row that scrolls sideways on phones, so the stuck header stays two rows high. */
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 0 1.5rem;
   width: 100%;
   border-top: 1px solid var(--rule);
@@ -137,7 +163,7 @@ img {
 
 .lang {
   display: flex;
-  gap: 1rem;
+  gap: 0.25rem;
   color: var(--muted);
 }
 
@@ -152,6 +178,9 @@ img {
   gap: 1rem;
   margin-top: clamp(4rem, 8vw, 7.5rem);
   padding: 2rem var(--gutter) 3rem;
+  /* White in both modes, like the header: the faculty crest is drawn for a light ground. */
+  color-scheme: light;
+  color: var(--ink);
   background: var(--paper);
   border-top: 1px solid var(--ink);
   font-size: 0.9375rem;
@@ -184,6 +213,10 @@ main:has(.admission:last-child) + .site-footer {
 }
 
 @media (min-width: 62.5rem) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
   .site-header {
     flex-wrap: nowrap;
     gap: 2rem;
@@ -192,8 +225,13 @@ main:has(.admission:last-child) + .site-footer {
   .site-nav {
     order: 0;
     width: auto;
-    gap: 2rem;
+    /* Tighter on small laptops so seven items fit sooner; below that the row swipes. */
+    gap: clamp(1rem, 1.5vw, 2rem);
     border-top: 0;
+  }
+
+  .lang {
+    gap: 1rem;
   }
 
   .site-nav a,
