@@ -1,2 +1,115 @@
 # DigihealthSite
-Main website for Master of Science Program in Digital and AI Technologies in Health Systems 
+
+Main website for the Master of Science Program in Digital and AI Technologies in Health Systems.
+
+## Status
+
+There is no site code yet, and the site's stack and hosting are not chosen. This repository
+holds the project's tooling: the checks, the CI, and the setup that people and coding agents
+work with.
+
+## Quick start
+
+You need [Node.js](https://nodejs.org) 24 (pinned in `.nvmrc`).
+
+```bash
+npm install     # installs the tools and the pre-commit hook
+npm run check   # lint, typecheck and tests
+```
+
+New here? Read [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents start at [AGENTS.md](AGENTS.md).
+
+## Our stack
+
+### In the repository
+
+You get all of these when you clone and run `npm install`.
+
+| Tool | What it does here | Why we use it |
+| --- | --- | --- |
+| [Biome](https://biomejs.dev) | Lints and formats the code (`npm run lint`, `npm run format`). | One fast tool for both jobs, with one config file. |
+| [TypeScript](https://www.typescriptlang.org) | Type-checks in strict mode, no emit (`npm run typecheck`). | Catches mistakes before the code runs. |
+| Node's test runner | Runs the tests in `test/` (`npm test`). | Built into Node, so there is no test framework to install. |
+| [Lefthook](https://lefthook.dev) | Runs lint, typecheck and tests before every commit. | A broken change is stopped on your machine, not in review. |
+| [e2e](https://e2e.com) | End-to-end tests for the web (`npm run test:e2e`). | Ready for when the site exists. It needs a running site, so nothing runs yet. |
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Holds change proposals and accepted specs in `openspec/`. | A feature is agreed in writing before it is built. |
+| Project Brain | Keeps lasting decisions, requirements and limits in `brain/`. See `BRAIN.md`. | The reasons behind the project survive after the chat that produced them. |
+| [Trail](https://trailhq.com) | Keeps what coding sessions worked out in `.trail/learnings/`. | The next session, yours or a teammate's, does not dig for the same answer again. |
+| `AGENTS.md` and `CLAUDE.md` | The project overview, commands and rules that coding agents read first. | Every agent starts from the same facts. |
+| `.claude/` rules | Scoped rules for the brain and OpenSpec files. | An agent gets the right rule when it opens those files. |
+| `check` skill and command | Runs all three checks for an agent. | One name for "prove it works". |
+| `modern-web-guidance` skill | Current web platform guidance from the Chrome team. | Site code follows today's HTML, CSS and browser APIs, not outdated habits. |
+| `e2e` skill | Teaches an agent to write and run e2e tests. | Tests are written the way the tool expects. |
+| `content-reviewer` subagent | Flags any claim about the program that has no source from the owner. | Curriculum, fees, dates and faculty are never guessed. |
+| Superpowers Flow (`.claude/open-effort.json`) | Sets the stages for larger changes: brainstorm, plan, build, review, finish. | Bigger changes get a design and a review, not just code. |
+
+### On GitHub
+
+| Tool | What it does here | Why we use it |
+| --- | --- | --- |
+| CI (`.github/workflows/ci.yml`) | Runs the checks below on every pull request and every push to `main`. | Every change is checked the same way, on a clean machine. |
+| [Dependabot](https://docs.github.com/code-security/dependabot) | Opens a weekly pull request for npm and GitHub Actions updates. | Dependencies do not quietly fall behind. |
+| [PR Lens](https://prlens.dev) | Comments on each pull request with a map of the change and a code review. | A reviewer understands the change before reading the diff. |
+| [React Doctor](https://www.react.doctor) | Scans React code for security, performance and correctness problems. | In pull request #1, not merged yet. It has nothing to scan until the site has React code. |
+
+### Claude Code plugins the maintainers use
+
+These are optional. They live on each person's machine, not in this repository, and the project
+works without them. They are listed so you know what the maintainers' agents run with.
+
+| Plugin | What it does | Why we use it |
+| --- | --- | --- |
+| [superpowers](https://github.com/obra/superpowers) | Skills for brainstorming, planning, test-driven development, debugging and review. | It supplies the stages of our Superpowers Flow. |
+| [open-effort](https://github.com/JakkapatB/open-effort) | Sets the agent's effort to fit the work, stage by stage. | It runs the flow in `.claude/open-effort.json`. |
+| ponytail | Pushes the agent toward the smallest change that fully works. | Less code to review and maintain. |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | Persistent memory across agent sessions. | A new session starts where the last one stopped. |
+| context-mode | Keeps large command output out of the conversation. | Long sessions stay within the model's context. |
+| [harness](https://github.com/Chachamaru127/claude-code-harness) | A plan, work and review harness for solo developers. | Enabled in the maintainers' sessions; it tracks and guards what a session changes. |
+| [token-optimizer](https://github.com/alexgreensh/token-optimizer) | Audits and trims context window usage. | Lower cost per session. |
+| playwright | Lets the agent drive a browser. | The agent can look at a page instead of guessing. |
+| [vercel](https://github.com/vercel/vercel-plugin) | Tools for building and deploying on Vercel. | Available to the maintainers. Hosting for this site is not chosen yet. |
+| [flightdeck](https://github.com/scasella/claude-flightdeck) | A live dashboard of what the agent is doing. | The maintainer can watch a session's steps and permission checks. |
+
+Skills and tools used on this repository alongside those plugins:
+
+| Tool | What it does | Why we use it |
+| --- | --- | --- |
+| answer-me-with-html | Turns an answer into a one-page visual explainer. | It drew the workflow graph below. |
+| [security-audit](https://github.com/cloudflare/security-audit-skill) | Multi-phase security review with verified findings. | For security reviews once there is code to review. |
+| graphify | Turns code and documents into a knowledge graph. | For questions about how the codebase fits together. |
+| 100x | Runs a brief through to a reviewed prototype. | Used to set the model roles for this project. |
+| Context7 | Fetches current library documentation. | The agent reads today's docs instead of relying on memory. |
+
+## How we work
+
+![How a change moves from proposal to merge: propose, branch, build, commit, pull request, checks, review, merge, and a deploy step that is not set up yet](docs/workflow.png)
+
+1. **Propose** the change as an OpenSpec change.
+2. **Branch** off `main`.
+3. **Build** it, by hand or with a coding agent.
+4. **Commit.** The pre-commit hook runs lint, typecheck and the tests.
+5. **Open a pull request.**
+6. **Checks run** on GitHub: CI, PR Lens and React Doctor.
+7. **Review.**
+8. **Merge** to `main`.
+9. **Deploy.** Not set up yet. Hosting has not been chosen.
+
+The graph's source is `docs/workflow.am.md`. Re-render it with answer-me-with-html when the
+workflow changes.
+
+## What CI checks
+
+| Job | What it runs |
+| --- | --- |
+| `check` | `npm ci`, lint, typecheck, tests |
+| `audit` | `npm audit --audit-level=high` |
+| `secrets` | gitleaks over the full history |
+| `workflows` | actionlint on the workflow files |
+
+Every action is pinned to a commit hash, and the workflows have read-only permissions.
+
+This is a private repository on GitHub's free plan, so a failing check **cannot block a merge**.
+Do not merge on red.
+
+The repository uses Git's SHA-256 commit format. `actions/checkout` must stay at v6.0.3 or newer;
+a test in `test/harness.test.mjs` fails if a workflow uses an unpinned action.
