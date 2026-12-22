@@ -1,0 +1,52 @@
+DigiHealth students selected to present at IEEE-EMBS BHI 2026 – Digital Health Center Faculty of Medicine | Chulalongkorn University
+
+Skip to content
+
+Digital Health Center Faculty of Medicine | Chulalongkorn University
+
+Home
+
+About
+
+Academics
+
+Student life
+
+Our Student Work
+
+Digital Health Center Faculty of Medicine | Chulalongkorn University
+
+About
+Academics
+Admission
+Contact Us
+Home
+Our Student Work
+
+DigiHealth students selected to present at IEEE-EMBS BHI 2026
+
+14 October 2026 · Student Work
+
+The Master of Science Program in Digital and AI Technologies in Health Systems (DigiHealth) congratulates Dr. Phumiphat Chaiwatthanayon, MD and Mr. Pitikorn Khlaisamniang, whose research “Design and Verification of an Interactive Dysglycemia Risk-Awareness Service with Bounded What-If Simulation” has been selected for presentation at IEEE-EMBS BHI 2026 in Hong Kong, China, 12–15 December 2026
+
+About the project
+
+The research builds a prototype service that estimates and explains a person’s risk of abnormal blood sugar (dysglycemia) 1–5 years ahead from their health check-up history. A what-if simulator lets users try changes to body weight, exercise, fruit and vegetable intake and sugary drinks, then compare the results the system calculates — raising awareness and showing practical options for looking after their health
+
+Key results
+
+The service predicted risk with 80% accuracy, its overall risk estimates were close to the rates actually seen in the study data, and the simulated results stayed within the conditions set for them. Next steps are testing with data from other hospitals, following up results in different groups of people, and testing how well users understand the results.
+ 
+
+With thanks to the three advisors
+🔹 Assoc. Prof. Roongruedee Chaiteerakij, MD, PhD
+🔹 Patthrarawalai Sirinara, MD, MPH, PhD
+🔹 Yuda Chongpison, MD, PhD
+ 
+
+The programme extends its congratulations and its pride in this achievement, and wishes them every success on the international stage.
+ 
+
+Research poster — Dr. Phumiphat Chaiwatthanayon and Mr. Pitikorn Khlaisamniang
+
+Copyright &copy; 2026 Digital Health Center Faculty of Medicine | Chulalongkorn University | Powered by Astra WordPress Theme
