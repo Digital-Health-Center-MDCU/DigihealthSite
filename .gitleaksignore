@@ -1,0 +1,2 @@
+# False positive: an algorithm name ("MLKEM768-X25519") in a vendored guide, not a key.
+9c04c9720d28a8e120a757de8e2962de5a8a690971d39cd7049550d83834a715:.agents/skills/modern-web-guidance/guides/security/client-side-encryption.md:generic-api-key:255
