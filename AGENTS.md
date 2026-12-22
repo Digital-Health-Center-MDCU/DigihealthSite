@@ -7,8 +7,11 @@ Audience: prospective students, current students and faculty.
 
 ## Current state
 
-No site code yet. The stack is chosen (Next.js) but not installed. Product facts (audience, positioning, languages, constraints) are in `PRODUCT.md`. The repo holds planning scaffolding and its own checks:
+The site is a Next.js 16 app (App Router, React 19) in `app/`. So far it has one page, the home page, in Thai (`/th`) and English (`/en`); `/` redirects to `/th`. Product facts (audience, positioning, languages, constraints) are in `PRODUCT.md`. The repo also holds planning scaffolding and its own checks:
 
+- `app/[lang]/` — the pages. `dictionaries/th.ts` and `en.ts` hold all copy; `en.ts` is typed against `th.ts`, so a missing key fails the type check.
+- `app/globals.css` — the design tokens, base styles, header and footer (plain CSS, no framework). Home page styles are in `app/[lang]/hero.css` and `app/[lang]/sections.css`.
+- `public/` — logos and photos taken from the old site.
 - `openspec/` — spec-driven change proposals (`changes/`) and accepted specs (`specs/`).
 - `brain/` and `BRAIN.md` — the Project Brain: durable decisions, requirements and constraints.
 - `.trail/` — Trail learnings and code map.
@@ -29,8 +32,9 @@ No site code yet. The stack is chosen (Next.js) but not installed. Product facts
 - `pnpm run check` — all three checks. Run it before calling work done.
 - `pnpm run test:e2e` — e2e tests. Needs a running site at `APP_URL`.
 
-There is no build or dev server yet. When Next.js is installed, add its commands here in the same
-change. Do not guess commands.
+- `pnpm run dev` — Next.js dev server at http://localhost:3000.
+- `pnpm run build` — production build.
+- `pnpm run start` — serve the production build.
 
 ## Conventions
 
@@ -60,3 +64,21 @@ The brain skills (`brain-setup`, `brain-page`, `brain-ingest`, `brain-bootstrap`
 
 If native notes/history are available, keep relevant brain page IDs and unresolved task state in notes; search history for earlier task evidence. After context rollover, re-read relevant pages through the CLI for current project facts. Do not copy task history into the brain.
 <!-- END brain.md -->
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

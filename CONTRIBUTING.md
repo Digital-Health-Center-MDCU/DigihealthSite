@@ -13,7 +13,7 @@ pnpm install     # installs the tools and the pre-commit hook
 pnpm run check   # lint, typecheck and tests; all three must pass
 ```
 
-There is no site code yet, so there is no dev server to start.
+Start the site locally with `pnpm run dev`, then open `http://localhost:3000/th`.
 
 ## How we work
 
