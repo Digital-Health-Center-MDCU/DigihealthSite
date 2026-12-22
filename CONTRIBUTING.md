@@ -21,7 +21,7 @@ There is no site code yet, so there is no dev server to start.
 3. **Build.** Write the change, by hand or with a coding agent.
 4. **Commit.** The pre-commit hook runs lint, typecheck and the tests. A failing check stops the commit.
 5. **Open a pull request.** Fill in the template.
-6. **Checks run.** CI, PR Lens and (once merged) React Doctor report on the pull request.
+6. **Checks run.** CI, PR Lens and React Doctor report on the pull request.
 7. **Review.** Someone else reads the change.
 8. **Merge** to `main`.
 9. **Deploy.** Not set up yet. Hosting has not been chosen.

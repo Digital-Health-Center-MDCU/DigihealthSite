@@ -50,7 +50,7 @@ You get all of these when you clone and run `npm install`.
 | CI (`.github/workflows/ci.yml`) | Runs the checks below on every pull request and every push to `main`. | Every change is checked the same way, on a clean machine. |
 | [Dependabot](https://docs.github.com/code-security/dependabot) | Opens a weekly pull request for npm and GitHub Actions updates. | Dependencies do not quietly fall behind. |
 | [PR Lens](https://prlens.dev) | Comments on each pull request with a map of the change and a code review. | A reviewer understands the change before reading the diff. |
-| [React Doctor](https://www.react.doctor) | Scans React code for security, performance and correctness problems. | In pull request #1, not merged yet. It has nothing to scan until the site has React code. |
+| [React Doctor](https://www.react.doctor) | Scans React code for security, performance and correctness problems. | Ready for when the site has React code. Until then it has nothing to scan. |
 
 ### Claude Code plugins the maintainers use
 
