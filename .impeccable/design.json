@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T15:28:12.027Z",
+  "title": "Design System: Digi Health",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(26% 0.000 0.0)",
+          "oklch(38% 0.000 0.0)",
+          "oklch(50% 0.000 0.0)",
+          "oklch(62% 0.000 0.0)",
+          "oklch(74% 0.000 0.0)",
+          "oklch(85% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Grid",
+        "canonical": "#eef0f7",
+        "tonalRamp": [
+          "oklch(15% 0.006 273.4)",
+          "oklch(26% 0.008 273.4)",
+          "oklch(38% 0.009 273.4)",
+          "oklch(50% 0.010 273.4)",
+          "oklch(62% 0.010 273.4)",
+          "oklch(74% 0.008 273.4)",
+          "oklch(85% 0.005 273.4)",
+          "oklch(95% 0.002 273.4)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14163a",
+        "tonalRamp": [
+          "oklch(15% 0.041 276.9)",
+          "oklch(26% 0.055 276.9)",
+          "oklch(38% 0.065 276.9)",
+          "oklch(50% 0.068 276.9)",
+          "oklch(62% 0.068 276.9)",
+          "oklch(74% 0.055 276.9)",
+          "oklch(85% 0.034 276.9)",
+          "oklch(95% 0.014 276.9)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#4b5070",
+        "tonalRamp": [
+          "oklch(15% 0.032 277.1)",
+          "oklch(26% 0.042 277.1)",
+          "oklch(38% 0.050 277.1)",
+          "oklch(50% 0.053 277.1)",
+          "oklch(62% 0.053 277.1)",
+          "oklch(74% 0.042 277.1)",
+          "oklch(85% 0.027 277.1)",
+          "oklch(95% 0.011 277.1)"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Logo blue",
+        "canonical": "#2e38ff",
+        "tonalRamp": [
+          "oklch(15% 0.168 268.7)",
+          "oklch(26% 0.224 268.7)",
+          "oklch(38% 0.266 268.7)",
+          "oklch(50% 0.280 268.7)",
+          "oklch(62% 0.280 268.7)",
+          "oklch(74% 0.224 268.7)",
+          "oklch(85% 0.140 268.7)",
+          "oklch(95% 0.056 268.7)"
+        ]
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Deep blue",
+        "canonical": "#1f28d1",
+        "tonalRamp": [
+          "oklch(15% 0.147 267.9)",
+          "oklch(26% 0.196 267.9)",
+          "oklch(38% 0.233 267.9)",
+          "oklch(50% 0.246 267.9)",
+          "oklch(62% 0.246 267.9)",
+          "oklch(74% 0.196 267.9)",
+          "oklch(85% 0.123 267.9)",
+          "oklch(95% 0.049 267.9)"
+        ]
+      },
+      "grey": {
+        "role": "neutral",
+        "displayName": "Logo grey",
+        "canonical": "#4a4a4a",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(26% 0.000 0.0)",
+          "oklch(38% 0.000 0.0)",
+          "oklch(50% 0.000 0.0)",
+          "oklch(62% 0.000 0.0)",
+          "oklch(74% 0.000 0.0)",
+          "oklch(85% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      },
+      "pale": {
+        "role": "primary",
+        "displayName": "Pale blue",
+        "canonical": "#dce0ff",
+        "tonalRamp": [
+          "oklch(15% 0.025 279.7)",
+          "oklch(26% 0.034 279.7)",
+          "oklch(38% 0.040 279.7)",
+          "oklch(50% 0.042 279.7)",
+          "oklch(62% 0.042 279.7)",
+          "oklch(74% 0.034 279.7)",
+          "oklch(85% 0.021 279.7)",
+          "oklch(95% 0.008 279.7)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d0d4e4",
+        "tonalRamp": [
+          "oklch(15% 0.013 274.7)",
+          "oklch(26% 0.018 274.7)",
+          "oklch(38% 0.021 274.7)",
+          "oklch(50% 0.022 274.7)",
+          "oklch(62% 0.022 274.7)",
+          "oklch(74% 0.018 274.7)",
+          "oklch(85% 0.011 274.7)",
+          "oklch(95% 0.004 274.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The one large sentence under the stand."
+      },
+      "list-item": {
+        "displayName": "List item",
+        "purpose": "Course and student-work rows."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Main action."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sub-headings and table captions."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Footer, stand label, status text, pins."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "button-background",
+        "value": "0.18s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button background change."
+      },
+      {
+        "name": "stand-sweep",
+        "value": "500ms, 1 - (1 - t)^4",
+        "purpose": "Card stand column sweep."
+      },
+      {
+        "name": "stand-hold",
+        "value": "3000ms",
+        "purpose": "Pause between sweeps."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "45rem"
+      },
+      {
+        "name": "lg",
+        "value": "62.5rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Check eligibility</a>",
+      "css": ":host{--paper:#fff;--ink:#14163a;--muted:#4b5070;--blue:#2e38ff;--blue-deep:#1f28d1;--pale:#dce0ff;--rule:#d0d4e4}.ds-btn{display:inline-flex;align-items:center;min-height:3.25rem;padding:.75rem 1.5rem;background:var(--blue,#2e38ff);color:#fff;font-family:var(--font-anuphan),'Anuphan',sans-serif;font-size:1.1875rem;font-weight:600;line-height:1.3;text-decoration:none;transition:background-color .18s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:var(--blue-deep,#1f28d1)}.ds-btn:active{background:var(--ink,#14163a)}.ds-btn:focus-visible{outline:3px solid var(--blue,#2e38ff);outline-offset:3px}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Secondary action beside the button.",
+      "html": "<a class=\"ds-link\" href=\"#\">See the courses</a>",
+      "css": ":host{--paper:#fff;--ink:#14163a;--muted:#4b5070;--blue:#2e38ff;--blue-deep:#1f28d1;--pale:#dce0ff;--rule:#d0d4e4}.ds-link{color:var(--ink,#14163a);font-family:var(--font-anuphan),'Anuphan',sans-serif;font-weight:500;text-decoration-thickness:1.5px;text-underline-offset:.3em}.ds-link:hover{text-decoration-thickness:3px}.ds-link:focus-visible{outline:3px solid var(--blue,#2e38ff);outline-offset:3px}"
+    },
+    {
+      "name": "Pin Button",
+      "kind": "button",
+      "refersTo": "pin-button",
+      "description": "Bordered label; as a button it pauses the stand.",
+      "html": "<button type=\"button\" class=\"ds-pin\">Pause</button>",
+      "css": ":host{--paper:#fff;--ink:#14163a;--muted:#4b5070;--blue:#2e38ff;--blue-deep:#1f28d1;--pale:#dce0ff;--rule:#d0d4e4}.ds-pin{display:inline-flex;align-items:center;min-height:2.75rem;padding:.125rem .625rem;background:var(--paper,#fff);border:1px solid var(--ink,#14163a);color:var(--ink,#14163a);font-family:var(--font-anuphan),'Anuphan',sans-serif;font-size:.9375rem;font-weight:500;line-height:1.4;cursor:pointer}.ds-pin:hover{background:var(--ink,#14163a);color:#fff}.ds-pin:focus-visible{outline:3px solid var(--blue,#2e38ff);outline-offset:3px}"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "description": "Header link.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Courses</a>",
+      "css": ":host{--paper:#fff;--ink:#14163a;--muted:#4b5070;--blue:#2e38ff;--blue-deep:#1f28d1;--pale:#dce0ff;--rule:#d0d4e4}.ds-nav{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--ink,#14163a);font-family:var(--font-anuphan),'Anuphan',sans-serif;font-size:1rem;text-decoration:none;white-space:nowrap}.ds-nav:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}.ds-nav:focus-visible{outline:3px solid var(--blue,#2e38ff);outline-offset:3px}"
+    },
+    {
+      "name": "Marker Row",
+      "kind": "custom",
+      "refersTo": "marker",
+      "description": "List row led by one blue square.",
+      "html": "<ul class=\"ds-rows\"><li>Data Analytics</li><li>Cyber Security</li></ul>",
+      "css": ":host{--paper:#fff;--ink:#14163a;--muted:#4b5070;--blue:#2e38ff;--blue-deep:#1f28d1;--pale:#dce0ff;--rule:#d0d4e4}.ds-rows{list-style:none;margin:0;padding:0;color:var(--ink,#14163a);font-family:var(--font-anuphan),'Anuphan',sans-serif;}.ds-rows li{display:grid;grid-template-columns:1.25rem 1fr;gap:.875rem;padding:.875rem 0;border-top:1px solid var(--rule,#d0d4e4);font-size:1.1875rem;line-height:1.45}.ds-rows li::before{content:\"\";width:1.25rem;height:1.25rem;margin-top:.2em;background:var(--blue,#2e38ff)}"
+    },
+    {
+      "name": "Card Field",
+      "kind": "custom",
+      "description": "Static sample of the stand surface; the live one is a canvas in card-stand.tsx.",
+      "html": "<div class=\"ds-stand\" aria-hidden=\"true\"></div>",
+      "css": ":host{--paper:#fff;--ink:#14163a;--muted:#4b5070;--blue:#2e38ff;--blue-deep:#1f28d1;--pale:#dce0ff;--rule:#d0d4e4}.ds-stand{height:8rem;background-color:var(--blue,#2e38ff);background-image:linear-gradient(var(--blue-deep,#1f28d1) 1px,transparent 1px),linear-gradient(90deg,var(--blue-deep,#1f28d1) 1px,transparent 1px);background-size:8px 8px;background-position:-1px -1px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Card-Stunt Stand",
+    "overview": "The world is the flip-card stand of the Chulalongkorn and Thammasat football match. A field of small square cards spells a message, then flips to the next one. Around that field the page is calm: white graph paper, large light type, hairline rules and solid square blocks of the logo's blue.\n\nThe square is the only shape. It is the graph-paper cell, the card in the stand, the marker beside a list row, the band of cards on top of the closing blue field, and the corner of every button and label.\n\nThe logo (`public/brand/digihealth-logo.png`) is fixed, and its blue (#2E38FF) and grey (#4A4A4A) are the brand colours. The owner set these two constraints; everything else was open to design.\n\nThe site must not feel too casual for Chulalongkorn, like a hospital or clinic, or like a generic university site.",
+    "keyCharacteristics": [
+      "White graph-paper ground with a 1.25rem square.",
+      "One typeface, Anuphan, for Thai and Latin; large type is light.",
+      "Square corners and no shadows.",
+      "One moving element: the card stand.",
+      "One solid blue field, at the page's destination."
+    ],
+    "rules": [
+      {
+        "name": "The Logo Colours Rule",
+        "body": "Blue #2E38FF and grey #4A4A4A come from the fixed logo and do not change.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Field Rule",
+        "body": "On the blue field, text is white or pale, rules are white at 40% opacity, and the focus outline and selection turn white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Large Rule",
+        "body": "Headline sizes are weight 300. Weight does the work only on small things.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** take colours from the custom properties in `app/globals.css`.",
+      "**Do** build new marks and dividers from square cells and 1px rules.",
+      "**Do** set large type in Anuphan 300 and controls in 600.",
+      "**Do** keep touch targets at least 2.75rem high, and write CSS mobile-first in rem with the 45rem and 62.5rem breakpoints.",
+      "**Do** keep motion at 500ms or less and honour `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** change or recolour the logo or its two brand colours.",
+      "**Don't** round corners or add shadows.",
+      "**Don't** add a second typeface.",
+      "**Don't** add a second moving element that competes with the stand.",
+      "**Don't** let the site read as too casual for Chulalongkorn, as a hospital or clinic, or as a generic university site."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "9713e127f4ed14e8b48a48affe98d0c7612bc19144b6c6f27cfb35e40a357770"
+  }
+}

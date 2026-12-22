@@ -1,0 +1,190 @@
+/* Home page, sections below the stand. Tokens are in app/globals.css. */
+/* Sections */
+.section {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(4rem, 8vw, 7.5rem) var(--gutter) 0;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.875rem);
+  font-weight: 300;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.section-head p {
+  max-width: 30rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.label {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.facts > div {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  max-width: 62ch;
+}
+
+.courses,
+.electives,
+.work-list {
+  list-style: none;
+}
+
+.courses li,
+.work-list li {
+  display: grid;
+  grid-template-columns: var(--step) 1fr;
+  gap: 0.875rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+
+/* One blue card per row, sitting on the graph paper. */
+.courses li::before,
+.work-list li::before {
+  content: "";
+  width: var(--step);
+  height: var(--step);
+  margin-top: 0.2em;
+  background: var(--blue);
+}
+
+.courses {
+  margin-bottom: 2.5rem;
+}
+
+.electives {
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.875rem;
+}
+
+.electives li {
+  display: inline;
+}
+
+.electives li:not(:last-child)::after {
+  content: " · ";
+}
+
+.photo {
+  position: relative;
+  margin-top: 2rem;
+}
+
+#work .photo {
+  margin: 0 0 1.5rem;
+}
+
+.photo .pin {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+}
+
+.note {
+  max-width: 62ch;
+  margin-top: 1.25rem;
+}
+
+/* Admission: the page's destination, on its own field of blue. */
+.admission {
+  margin-top: clamp(4rem, 8vw, 7.5rem);
+  padding-bottom: clamp(4rem, 8vw, 7.5rem);
+  /* Three rows of cards along the top edge: the stand's seams and stray cards (--blue-deep, --pale, --grey). */
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 24'><pattern id='g' width='8' height='8' patternUnits='userSpaceOnUse'><path d='M7.5 0v8M0 7.5h8' stroke='%231f28d1'/></pattern><rect width='320' height='24' fill='url(%23g)'/><path fill='%23dce0ff' d='M16 0h7v7h-7zM40 0h7v7h-7zM56 0h7v7h-7zM96 0h7v7h-7zM104 0h7v7h-7zM120 0h7v7h-7zM136 0h7v7h-7zM152 0h7v7h-7zM168 0h7v7h-7zM176 0h7v7h-7zM192 0h7v7h-7zM216 0h7v7h-7zM248 0h7v7h-7zM256 0h7v7h-7zM272 0h7v7h-7zM280 0h7v7h-7zM312 0h7v7h-7zM56 8h7v7h-7zM112 8h7v7h-7zM128 8h7v7h-7zM160 8h7v7h-7zM280 8h7v7h-7zM24 16h7v7h-7zM152 16h7v7h-7zM280 16h7v7h-7zM312 16h7v7h-7z'/><path fill='%23fff' d='M24 0h7v7h-7zM48 0h7v7h-7zM112 0h7v7h-7zM160 0h7v7h-7zM120 8h7v7h-7zM88 16h7v7h-7zM120 16h7v7h-7zM240 16h7v7h-7z'/><path fill='%234a4a4a' d='M0 0h7v7h-7zM64 0h7v7h-7zM136 8h7v7h-7zM240 8h7v7h-7zM248 8h7v7h-7z'/></svg>")
+    top left / 20rem 1.5rem repeat-x,
+    var(--blue);
+  color: #fff;
+}
+
+.admission ::selection {
+  background: #fff;
+  color: var(--blue);
+}
+
+.admission :focus-visible {
+  outline-color: #fff;
+}
+
+.admission .section-head p,
+.admission .note {
+  color: var(--pale);
+}
+
+.admission .facts > div,
+.stages tr {
+  border-top: 1px solid rgb(255 255 255 / 0.4);
+}
+
+.stages {
+  width: 100%;
+  margin-top: 2.5rem;
+  border-collapse: collapse;
+}
+
+.stages caption {
+  padding-bottom: 0.5rem;
+}
+
+.stages th,
+.stages td {
+  padding: 0.75rem 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.stages td {
+  padding-left: 1rem;
+  text-align: right;
+}
+
+.status {
+  color: var(--pale);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.note .link {
+  color: #fff;
+}
+
+@media (min-width: 45rem) {
+  .facts > div {
+    grid-template-columns: 13rem 1fr;
+  }
+}
+
+@media (min-width: 62.5rem) {
+  .section {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2.5rem 4rem;
+  }
+
+  .section-head {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+}
