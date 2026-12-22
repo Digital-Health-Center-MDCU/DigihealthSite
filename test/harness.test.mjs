@@ -95,7 +95,8 @@ test("AGENTS.md lists the commands in package.json", () => {
   for (const script of ["test", "lint", "typecheck", "format"]) {
     assert.ok(pkg.scripts[script], `package.json has no ${script} script`);
     assert.ok(
-      agents.includes(`npm run ${script}`) || agents.includes(`npm ${script}`),
+      agents.includes(`pnpm run ${script}`) ||
+        agents.includes(`pnpm ${script}`),
       `AGENTS.md does not mention ${script}`,
     );
   }

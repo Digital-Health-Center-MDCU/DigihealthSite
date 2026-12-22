@@ -4,4 +4,4 @@
 
 ## How it was checked
 
-- [ ] `npm run check` passes
+- [ ] `pnpm run check` passes

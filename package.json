@@ -2,14 +2,15 @@
   "name": "digihealthsite",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@11.22.0",
   "scripts": {
     "test": "node --test",
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm test",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm test",
     "prepare": "lefthook install",
-    "doctor": "npx react-doctor@latest",
+    "doctor": "pnpm dlx react-doctor@latest",
     "test:e2e": "e2e run"
   },
   "devDependencies": {

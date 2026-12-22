@@ -4,12 +4,13 @@ Welcome. This page gets you from a fresh clone to your first pull request.
 
 ## Setup
 
-You need [Node.js](https://nodejs.org) 24. The version is pinned in `.nvmrc`, so
+You need [Node.js](https://nodejs.org) 24 and [pnpm](https://pnpm.io). Run `corepack enable` once to
+get the pnpm version pinned in `package.json`. The Node version is pinned in `.nvmrc`, so
 `nvm use` or `fnm use` picks it up.
 
 ```bash
-npm install     # installs the tools and the pre-commit hook
-npm run check   # lint, typecheck and tests; all three must pass
+pnpm install     # installs the tools and the pre-commit hook
+pnpm run check   # lint, typecheck and tests; all three must pass
 ```
 
 There is no site code yet, so there is no dev server to start.
@@ -35,7 +36,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fi
 
 ## Pull request checklist
 
-- `npm run check` passes on your machine.
+- `pnpm run check` passes on your machine.
 - The pull request does one thing.
 - New behaviour has a test.
 - No secrets, and no `.env` files.
@@ -53,7 +54,7 @@ so do not merge on red.
 
 ## Optional tools
 
-`npm install` gives you everything the checks need. These command-line tools are separate, and
+`pnpm install` gives you everything the checks need. These command-line tools are separate, and
 you only need them for the steps that name them:
 
 | Tool | Needed for | Install |

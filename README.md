@@ -10,11 +10,12 @@ work with.
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 24 (pinned in `.nvmrc`).
+You need [Node.js](https://nodejs.org) 24 (pinned in `.nvmrc`) and [pnpm](https://pnpm.io). Run
+`corepack enable` once and the pnpm version pinned in `package.json` is used.
 
 ```bash
-npm install     # installs the tools and the pre-commit hook
-npm run check   # lint, typecheck and tests
+pnpm install     # installs the tools and the pre-commit hook
+pnpm run check   # lint, typecheck and tests
 ```
 
 New here? Read [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents start at [AGENTS.md](AGENTS.md).
@@ -23,17 +24,18 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents start at [AGENT
 
 ### In the repository
 
-The npm tools install with `npm install`. For OpenSpec, the Project Brain and Trail, the files
+The project's tools install with `pnpm install`. For OpenSpec, the Project Brain and Trail, the files
 are in the repository but their command-line tools are separate; see
 [CONTRIBUTING.md](CONTRIBUTING.md#optional-tools).
 
 | Tool | What it does here | Why we use it |
 | --- | --- | --- |
-| [Biome](https://biomejs.dev) | Lints and formats the code (`npm run lint`, `npm run format`). | One fast tool for both jobs, with one config file. |
-| [TypeScript](https://www.typescriptlang.org) | Type-checks in strict mode, no emit (`npm run typecheck`). | Catches mistakes before the code runs. |
-| Node's test runner | Runs the tests in `test/` (`npm test`). | Built into Node, so there is no test framework to install. |
+| [pnpm](https://pnpm.io) | Installs the dependencies and runs the scripts (`pnpm install`, `pnpm run check`). | The one package manager for this project; its version is pinned in `package.json`. |
+| [Biome](https://biomejs.dev) | Lints and formats the code (`pnpm run lint`, `pnpm run format`). | One fast tool for both jobs, with one config file. |
+| [TypeScript](https://www.typescriptlang.org) | Type-checks in strict mode, no emit (`pnpm run typecheck`). | Catches mistakes before the code runs. |
+| Node's test runner | Runs the tests in `test/` (`pnpm test`). | Built into Node, so there is no test framework to install. |
 | [Lefthook](https://lefthook.dev) | Runs lint, typecheck and tests before every commit. | A broken change is stopped on your machine, not in review. |
-| [e2e](https://github.com/e2e-inc/e2e) | End-to-end tests for the web (`npm run test:e2e`). | Ready for when the site exists. It needs a running site, so nothing runs yet. |
+| [e2e](https://github.com/e2e-inc/e2e) | End-to-end tests for the web (`pnpm run test:e2e`). | Ready for when the site exists. It needs a running site, so nothing runs yet. |
 | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Holds change proposals and accepted specs in `openspec/`. | A feature is agreed in writing before it is built. |
 | [Project Brain](https://github.com/mindmuxai/brain.md) | Keeps lasting decisions, requirements and limits in `brain/`. See `BRAIN.md`. | The reasons behind the project survive after the chat that produced them. |
 | [Trail](https://github.com/trailhq/Trail-Code) | Keeps what coding sessions worked out in `.trail/learnings/`. | The next session, yours or a teammate's, does not dig for the same answer again. |
@@ -50,7 +52,7 @@ are in the repository but their command-line tools are separate; see
 | Tool | What it does here | Why we use it |
 | --- | --- | --- |
 | CI (`.github/workflows/ci.yml`) | Runs the checks below on every pull request and every push to `main`. | Every change is checked the same way, on a clean machine. |
-| [Dependabot](https://docs.github.com/code-security/dependabot) | Opens a weekly pull request for npm and GitHub Actions updates. | Dependencies do not quietly fall behind. |
+| [Dependabot](https://docs.github.com/code-security/dependabot) | Opens a weekly pull request for package and GitHub Actions updates. | Dependencies do not quietly fall behind. |
 | [PR Lens](https://prlens.dev) | Comments on each pull request with a map of the change and a code review. | A reviewer understands the change before reading the diff. |
 | [React Doctor](https://github.com/millionco/react-doctor) | Scans React code for security, performance and correctness problems. | Ready for when the site has React code. Until then it has nothing to scan. |
 
@@ -104,8 +106,8 @@ workflow changes.
 
 | Job | What it runs |
 | --- | --- |
-| `check` | `npm ci`, lint, typecheck, tests |
-| `audit` | `npm audit --audit-level=high` |
+| `check` | `pnpm install --frozen-lockfile`, lint, typecheck, tests |
+| `audit` | `pnpm audit --audit-level=high` |
 | `secrets` | gitleaks over the full history |
 | `workflows` | actionlint on the workflow files |
 
