@@ -1,8 +1,11 @@
 # The web e2e tests. See https://e2e.com/docs/ci/github-actions
 name: e2e
 
-# Run by hand until the site exists.
+# The runner starts the site itself (app.command in e2e.config.ts).
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

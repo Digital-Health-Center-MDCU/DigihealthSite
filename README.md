@@ -63,7 +63,7 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents start at [AGENT
 | `pnpm run format` | Formats the files with Biome. |
 | `pnpm run typecheck` | Type-checks with TypeScript. |
 | `pnpm test` | Runs the unit tests. |
-| `pnpm run test:e2e` | Runs the browser tests. Needs the site running at `APP_URL` (default http://localhost:3000). |
+| `pnpm run test:e2e` | Runs the browser tests. Starts the site itself, or uses one already running at `APP_URL` (default http://localhost:3000). |
 
 ## Project structure
 
@@ -170,10 +170,13 @@ workflow changes.
 
 | Job | What it runs |
 | --- | --- |
-| `check` | `pnpm install --frozen-lockfile`, lint, typecheck, tests |
+| `check` | `pnpm install --frozen-lockfile`, lint, typecheck, tests, production build |
 | `audit` | `pnpm audit --audit-level=high` |
 | `secrets` | gitleaks over the full history |
 | `workflows` | actionlint on the workflow files |
+
+A second workflow, `e2e.yml`, starts the site and runs the browser tests on every pull request
+and every push to `main`.
 
 Every action is pinned to a commit hash. The CI and e2e workflows have read-only permissions.
 React Doctor can also write comments and statuses on pull requests, so its npm version is pinned

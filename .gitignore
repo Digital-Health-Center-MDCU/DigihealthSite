@@ -186,5 +186,8 @@ next-env.d.ts
 # Superpowers build notes and screenshots
 .superpowers/
 
+# The old-site mirror that scripts/scrape-legacy-site.mjs writes (about 200 MB)
+legacy-site/
+
 # Web Agent Testers output: screenshots, run logs, reports, and tests that need @playwright/test (not a dependency here)
 web-agent-testers/

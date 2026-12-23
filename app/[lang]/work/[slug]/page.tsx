@@ -3,6 +3,7 @@ import "../../sections.css";
 import "../article.css";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { JSX } from "react";
 import { dictionaries, hasLocale } from "../../dictionaries";
@@ -84,9 +85,9 @@ export default async function ArticlePage({
           </figure>
         );
       })}
-      <a className="link back" href={`/${lang}#work`}>
+      <Link className="link back" href={`/${lang}#work`}>
         {t.work.back}
-      </a>
+      </Link>
     </article>
   );
 }

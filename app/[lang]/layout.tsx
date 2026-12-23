@@ -34,6 +34,8 @@ export async function generateMetadata({
   if (!hasLocale(lang)) return {};
   const { meta } = dictionaries[lang];
   return {
+    // Search engines need full addresses for the language pair. The site keeps the old site's domain.
+    metadataBase: new URL("https://digihealth.md.chula.ac.th"),
     title: meta.title,
     description: meta.description,
     alternates: { canonical: `/${lang}`, languages: { th: "/th", en: "/en" } },

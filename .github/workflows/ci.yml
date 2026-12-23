@@ -28,6 +28,7 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run typecheck
       - run: pnpm test
+      - run: pnpm run build
 
   audit:
     runs-on: ubuntu-latest
