@@ -48,7 +48,8 @@ From the old site; the owner must confirm each point before it is published agai
 - **Languages: Thai and English at full parity.** Every page exists in both, with a language switch. The old site is Thai-first with a partial English section (31 of 147 pages), so most English content must be written or translated and approved by the owner.
 - **Program facts come from the owner.** Curriculum, fees, dates, admission rules and faculty are never invented. The old site is a source of drafts, and it can be out of date: its admission schedule is for the 2569 BE (2026) intake.
 - **Naming.** The site is the program's. The Digital Health Center, Faculty of Medicine, appears as the unit that runs it.
-- **Undecided:** hosting and deploy target; whether content is edited in the repo or in a CMS; whether the site takes applications itself or links out; the domain; what is kept from the old site's news archive.
+- **Domain.** The site keeps the old site's domain, digihealth.md.chula.ac.th, and the owner publishes it. Old addresses redirect to the new pages (`next.config.ts`).
+- **Undecided:** hosting and deploy target; whether content is edited in the repo or in a CMS; whether the site takes applications itself or links out; what is kept from the old site's news archive.
 
 ## Brand Commitments
 

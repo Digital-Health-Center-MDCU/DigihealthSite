@@ -158,7 +158,9 @@ export function CardStand({
         frame = requestAnimationFrame(tick);
     };
     const kick = (): void => {
-      if (!frame && !reduced && !disposed) frame = requestAnimationFrame(tick);
+      // No masks until the typeface has loaded; the on-screen watcher can call this first.
+      if (!frame && !reduced && !disposed && masks.length)
+        frame = requestAnimationFrame(tick);
     };
     kickRef.current = kick;
 

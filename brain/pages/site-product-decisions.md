@@ -5,16 +5,17 @@ category: decision
 status: active
 tags: [product, audience, i18n, stack]
 created: "2026-12-22T20:25:45"
-updated: "2026-12-23T01:01:28"
+updated: "2026-12-23T11:36:05"
 ---
 
 <!-- compiled_truth -->
 - **Prospective applicants come first.** Health sciences and technology graduates deciding whether to apply. Current students and faculty are secondary audiences.
 - **The site is the MSc program's**, not the Digital Health Center's. The center appears as the unit that runs the program. The old site carried the center's name in its title; the new one does not lead with it.
 - **Thai and English at full parity.** Every page exists in both languages. The old site had English for only 31 of 147 pages, so most English content is new work that the owner approves.
-- **Next.js is the stack**, chosen by the owner over Astro (the recommendation for a static content site) and plain HTML. Not installed yet.
-- **Still undecided:** hosting and deploy, repo-edited content versus a CMS, whether the site takes applications or links out, the domain, what is kept from the old news archive.
-- The full product record is `PRODUCT.md` at the repo root. The old site's content is mirrored in `legacy-site/` as draft material; program facts from it need the owner's confirmation before reuse.
+- **Next.js is the stack**, chosen by the owner over Astro (the recommendation for a static content site) and plain HTML.
+- **The domain stays `digihealth.md.chula.ac.th`**, the old site's. The owner publishes the site themselves. Because the domain is reused, old WordPress addresses redirect to the matching new page or section, and canonical and language-pair links are built on this domain.
+- **Still undecided:** where it is hosted, repo-edited content versus a CMS, whether the site takes applications or links out, what is kept from the old news archive.
+- The full product record is `PRODUCT.md` at the repo root. The old site's mirror (`legacy-site/`) was removed from the repo on 2026-12-23 and stays in git history; program facts taken from it need the owner's confirmation before launch.
 
 
 ## Timeline
@@ -46,5 +47,11 @@ updated: "2026-12-23T01:01:28"
 - time: 2026-12-23T01:01:28
   kind: decision
   summary: "Owner removed legacy-site/ (the mirror of the old site, source of all program facts) from the repo on 2026-12-23. It stays in git history (last present in commit 07cafa5) and can be re-created with scripts/scrape-legacy-site.mjs while the old site is online. Facts still unconfirmed at removal: admission dates, contact and apply details, fee, English committee titles, two translated articles."
+  source: "owner, chat 2026-12-23"
+  affects: [site-product-decisions]
+
+- time: 2026-12-23T11:36:05
+  kind: decision
+  summary: "Owner decided (2026-12-23): the new site keeps the old site's domain, digihealth.md.chula.ac.th, and the owner publishes it themselves. Old addresses redirect to the new pages (next.config.ts); canonical and language-pair links use this domain."
   source: "owner, chat 2026-12-23"
   affects: [site-product-decisions]

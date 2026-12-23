@@ -34,7 +34,7 @@ const SKIP =
  * @param {string} u
  * @param {string} kind "html", "json" or ""
  */
-export function filePath(u, kind) {
+function filePath(u, kind) {
   const url = new URL(u);
   const segs = url.pathname
     .split("/")
@@ -79,7 +79,7 @@ function decodeEntities(s) {
 }
 
 /** @param {string} html */
-export function htmlToText(html) {
+function htmlToText(html) {
   return decodeEntities(
     html
       .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, " ")
@@ -97,7 +97,7 @@ export function htmlToText(html) {
 }
 
 /** @param {string} html */
-export function extractLinks(html) {
+function extractLinks(html) {
   const out = [];
   for (const m of html.matchAll(
     /\b(?:href|src|data-src|data-lazy-src|poster)\s*=\s*["']([^"']+)["']/gi,
@@ -117,7 +117,7 @@ export function extractLinks(html) {
 }
 
 /** @param {string} css */
-export function cssLinks(css) {
+function cssLinks(css) {
   const out = [];
   for (const m of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi))
     out.push(m[1]);
@@ -126,7 +126,7 @@ export function cssLinks(css) {
 }
 
 /** Absolute URLs in JSON or XML (sitemaps, the WordPress REST API). @param {string} text */
-export function absoluteLinks(text) {
+function absoluteLinks(text) {
   return [
     ...text.replaceAll("\\/", "/").matchAll(/https?:\/\/[^\s"'<>\\)]+/g),
   ].map((m) => decodeEntities(m[0]));

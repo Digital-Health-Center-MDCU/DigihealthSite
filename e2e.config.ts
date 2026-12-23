@@ -7,8 +7,13 @@ export default {
       engine: web(),
       app: {
         url: process.env.APP_URL ?? "http://localhost:3000",
-        // Or let the runner start the dev server:
-        // command: { executable: 'pnpm', args: ['run', 'dev'] },
+        // The runner starts the site itself. A site already running at the address is used as it is (not in CI).
+        command: {
+          executable: "pnpm",
+          args: ["run", "dev"],
+          reuseExisting: true,
+          log: ".e2e/logs/app.log",
+        },
       },
     },
   ],

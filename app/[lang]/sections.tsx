@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { JSX } from "react";
 import type { Locale } from "./dictionaries";
 import type { Dictionary } from "./dictionaries/th";
@@ -159,7 +160,7 @@ export function Work({
       <ul className="entries">
         {articles.map(({ slug, date, images: [image] }) => (
           <li key={slug}>
-            <a href={`/${lang}/work/${slug}`}>
+            <Link href={`/${lang}/work/${slug}`}>
               <Image
                 className={image.poster ? "poster" : undefined}
                 src={image.src}
@@ -173,7 +174,7 @@ export function Work({
                 <strong>{copies[slug].title}</strong>
                 <span>{copies[slug].summary}</span>
               </span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
