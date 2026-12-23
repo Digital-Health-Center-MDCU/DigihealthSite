@@ -12,6 +12,7 @@ export const en: Dictionary = {
   nav: {
     label: "Main menu",
     skip: "Skip to content",
+    skipIntro: "Skip",
     home: "Digihealth home",
     program: "Program",
     courses: "Courses",

@@ -191,3 +191,6 @@ legacy-site/
 
 # Web Agent Testers output: screenshots, run logs, reports, and tests that need @playwright/test (not a dependency here)
 web-agent-testers/
+
+# Scratch output of the intro animation build; the packaged file is public/intro.clayzo.
+intro/out/

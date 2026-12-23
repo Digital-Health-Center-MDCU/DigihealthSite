@@ -64,6 +64,7 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents start at [AGENT
 | `pnpm run typecheck` | Type-checks with TypeScript. |
 | `pnpm test` | Runs the unit tests. |
 | `pnpm run test:e2e` | Runs the browser tests. Starts the site itself, or uses one already running at `APP_URL` (default http://localhost:3000). |
+| `pnpm run intro:build` | Rebuilds the intro animation in `intro/` into `public/intro.clayzo`. Run it after changing `intro/` and commit the file. |
 
 ## Project structure
 

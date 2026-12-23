@@ -1,5 +1,19 @@
 {
   "skills": {
+    "clayzo-animation-authoring": {
+      "commit": "0ce239cbaad7eab1c38fc7b00675c632b388c253",
+      "computedHash": "9aebcbbb3d69905e80261ad9d926987c37b9791ef7b23edc1bb0b668a079a751",
+      "skillPath": "skills/clayzo-animation-authoring/SKILL.md",
+      "source": "Clayzo/agent-skills",
+      "sourceType": "github"
+    },
+    "clayzo-animation-shipping": {
+      "commit": "0ce239cbaad7eab1c38fc7b00675c632b388c253",
+      "computedHash": "5459c0d77c950a32a96effdd09fd96b942d235833a78dc58794ebcaf77dad368",
+      "skillPath": "skills/clayzo-animation-shipping/SKILL.md",
+      "source": "Clayzo/agent-skills",
+      "sourceType": "github"
+    },
     "modern-web-guidance": {
       "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
       "computedHash": "cea4e1fd92b904de76fde0c8509b57ee371872d132aedcf67ba343579371d5f9",

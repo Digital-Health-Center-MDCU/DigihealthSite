@@ -31,6 +31,7 @@ The site is a Next.js 16 app (App Router, React 19) in `app/`. It has the home p
 - `pnpm run typecheck` — TypeScript, strict, no emit.
 - `pnpm run check` — all three checks. Run it before calling work done.
 - `pnpm run test:e2e` — e2e tests. Starts the site itself, or uses one already running at `APP_URL`.
+- `pnpm run intro:build` — rebuilds the intro animation (`intro/`) into `public/intro.clayzo`. Run it after any change under `intro/` and commit the result; a test fails when the file is stale.
 
 - `pnpm run dev` — Next.js dev server at http://localhost:3000.
 - `pnpm run build` — production build.

@@ -5,8 +5,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { JSX, ReactNode } from "react";
 import "../globals.css";
+import "./intro.css";
 import "./theme.css";
 import { dictionaries, hasLocale, locales } from "./dictionaries";
+import { Intro, IntroScript } from "./intro";
 import { LangSwitch } from "./lang-switch";
 import { Particles } from "./particles";
 import { ThemeScript, ThemeSwitch } from "./theme-switch";
@@ -64,6 +66,8 @@ export default async function LangLayout({
     <html lang={lang} className={anuphan.variable} suppressHydrationWarning>
       <body>
         <ThemeScript />
+        <IntroScript />
+        <Intro skip={t.nav.skipIntro} />
         <Particles />
         <a className="skip" href="#main">
           {t.nav.skip}

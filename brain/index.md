@@ -1,6 +1,6 @@
 # Brain Index
 
-_Auto-generated. Last updated 2026-12-23T04:36:05.894Z._
+_Auto-generated. Last updated 2026-12-23T07:45:50.445Z._
 
 - [repo-foundation-decisions](pages/repo-foundation-decisions.md) — category: decision | tags: [ci, onboarding, e2e, deploy] | - **Entrypoint for newcomers is docs, not code.** README.md, CONTRIBUTING.md, .nvmrc and a pull request template. No placeholder site page,
 - [site-design-direction](pages/site-design-direction.md) — category: decision | tags: [design, home-page, brand] | <current best understanding — replace this with the real content>

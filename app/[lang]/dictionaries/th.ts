@@ -9,6 +9,7 @@ export const th = {
   nav: {
     label: "เมนูหลัก",
     skip: "ข้ามไปยังเนื้อหา",
+    skipIntro: "ข้าม",
     home: "Digihealth หน้าแรก",
     program: "หลักสูตร",
     courses: "รายวิชา",

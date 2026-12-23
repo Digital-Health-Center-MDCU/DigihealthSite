@@ -2,12 +2,15 @@
 
 import { type JSX, useEffect, useRef, useState } from "react";
 import {
-  BAND,
-  cardAt,
+  CHANGE_MS,
+  CUES,
+  cueAt,
+  faceAt,
   type Mask,
   maskFromAlpha,
   type StandLayout,
   standLayout,
+  turnAt,
 } from "./stand-grid";
 
 interface CardStandProps {
@@ -19,7 +22,6 @@ interface CardStandProps {
 }
 
 const SCALE = 4;
-const SWEEP_MS = 500;
 const HOLD_MS = 3000;
 
 /** Draw a phrase in the page's own typeface and read back which cards it covers. */
@@ -86,7 +88,7 @@ export function CardStand({
     const colours = {
       lit: "#fff",
       field: colour("--blue"),
-      flip: colour("--pale"),
+      stray: colour("--pale"),
       seat: colour("--grey"),
     };
     const seam = colour("--blue-deep");
@@ -109,18 +111,34 @@ export function CardStand({
     let visible = true;
     let disposed = false;
 
-    const paint = (sweep: number): void => {
+    /** Paints the stand `elapsed` ms into the change to phrase `to`; Infinity is the settled phrase. */
+    const paint = (elapsed: number): void => {
       const { cell, cols, rows } = layout;
       // The seam between cards stays dark, so lit letters still read as separate cards.
       ctx.fillStyle = seam;
       ctx.fillRect(0, 0, cols * cell, rows * cell);
       const current = from < 0 ? null : masks[from];
+      const cue = from < 0 ? CUES[0] : CUES[to % CUES.length];
+      const size = cell - 1;
       for (let col = 0; col < cols; col++) {
         for (let row = 0; row < rows; row++) {
-          ctx.fillStyle = colours[cardAt(col, row, sweep, current, masks[to])];
-          ctx.fillRect(col * cell, row * cell, cell - 1, cell - 1);
+          const before = faceAt(col, row, current);
+          const after = faceAt(col, row, masks[to]);
+          // Every card turns on the cue, also one that keeps its colour: the whole stand moves, not only the letters.
+          const turn = turnAt(elapsed, cueAt(col, row, cols, rows, cue));
+          // A turning card is seen edge-on halfway: it thins to a line, then opens in the new colour.
+          const open = turn === 1 ? 1 : Math.abs(Math.cos(turn * Math.PI));
+          ctx.globalAlpha = 0.55 + 0.45 * open;
+          ctx.fillStyle = colours[turn < 0.5 ? before : after];
+          ctx.fillRect(
+            col * cell,
+            row * cell + (size * (1 - open)) / 2,
+            size,
+            size * open,
+          );
         }
       }
+      ctx.globalAlpha = 1;
     };
 
     const build = (): void => {
@@ -142,10 +160,9 @@ export function CardStand({
       if (disposed) return;
       if (from !== to) {
         if (!sweepStart) sweepStart = now;
-        const progress = Math.min(1, (now - sweepStart) / SWEEP_MS);
-        const eased = 1 - (1 - progress) ** 4;
-        paint(eased * (layout.cols + BAND) - BAND);
-        if (progress === 1) {
+        const elapsed = now - sweepStart;
+        paint(elapsed);
+        if (elapsed >= CHANGE_MS) {
           from = to;
           sweepStart = 0;
           holdUntil = now + HOLD_MS;
@@ -159,10 +176,18 @@ export function CardStand({
     };
     const kick = (): void => {
       // No masks until the typeface has loaded; the on-screen watcher can call this first.
-      if (!frame && !reduced && !disposed && masks.length)
+      // Nor while the intro covers the page: it and the stand never move at the same time.
+      if (
+        !frame &&
+        !reduced &&
+        !disposed &&
+        masks.length &&
+        document.documentElement.dataset.intro === undefined
+      )
         frame = requestAnimationFrame(tick);
     };
     kickRef.current = kick;
+    window.addEventListener("intro:done", kick);
 
     const start = (): void => {
       if (disposed) return;
@@ -172,9 +197,9 @@ export function CardStand({
         frame = 0;
         to = 0;
         from = 0;
-        paint(layout.cols);
+        paint(Number.POSITIVE_INFINITY);
       } else {
-        paint(from === to ? layout.cols : -BAND);
+        paint(from === to ? Number.POSITIVE_INFINITY : 0);
         kick();
       }
     };
@@ -208,6 +233,7 @@ export function CardStand({
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
+      window.removeEventListener("intro:done", kick);
       motion.removeEventListener("change", onMotion);
       resize.disconnect();
       watch.disconnect();

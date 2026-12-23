@@ -118,7 +118,7 @@ Paper, ink, muted, rule, accent and dot are `light-dark()` pairs. The page follo
 - **Logo blue** (`--blue`): the main button, the stand field, the admission field and text selection.
 - **Accent** (`--accent`): blue used as a mark, text or outline on the page ground: list markers, the fold-row plus and hover, the focus outline. Logo blue in light mode, a lighter blue in dark mode, where the logo blue is too dim on navy.
 - **Deep blue** (`--blue-deep`): button hover and the 1px seams between cards.
-- **Pale blue** (`--pale`): cards mid-flip and stray cards; secondary text on the blue field.
+- **Pale blue** (`--pale`): stray cards; secondary text on the blue field.
 
 ### Neutral
 - **Paper** (`--paper`): page, header and footer ground; lit cards.
@@ -216,9 +216,9 @@ Full column width, unframed, square, with a pin for the caption.
 
 ### Card stand (signature)
 A canvas of square flip cards on a blue field, spelling one short phrase at a time in the page's typeface.
-- **Card colours:** white (lit), blue (field), pale (flipping or stray), grey (not yet flipped), deep blue seams. The canvas reads the tokens; only white is written in the script.
+- **Card colours:** white (lit), blue (field), pale (stray), grey (not yet flipped), deep blue seams. The canvas reads the tokens; only white is written in the script.
 - **Size:** 21rem high, 28rem from 45rem, 23.5rem from 62.5rem. Phrases stack on two lines below 62.5rem (`--lines`).
-- **Motion:** a column sweep of 500ms with quartic ease-out, then a 3s hold. It stops when off screen or paused.
+- **Motion:** every card on the stand flips on its own, also one that keeps its colour (300ms, seen edge-on halfway), each a little off the beat. A cue decides which cards go first, and the cues rotate: a ripple from the centre, a snap all at once, a diagonal, row by row. A whole change takes 800ms, then a 3s hold. Never a wipe. It stops when off screen or paused.
 - **Below the field:** a visible label naming the current phrase, and the pause button.
 - **Accessibility:** the canvas and label are hidden from screen readers; the offer is given as hidden text inside the headline. With `prefers-reduced-motion`, the first phrase is shown still and there is no pause button.
 
@@ -240,7 +240,7 @@ A 44px icon button at the end of the header (`app/[lang]/theme-switch.tsx`): a m
 - **Do** build new marks and dividers from square cells and 1px rules.
 - **Do** set large type in Anuphan 300 and controls in 600.
 - **Do** keep touch targets at least 2.75rem high, and write CSS mobile-first in rem with the 45rem and 62.5rem breakpoints.
-- **Do** keep motion at 500ms or less and honour `prefers-reduced-motion`.
+- **Do** keep motion at 500ms or less and honour `prefers-reduced-motion`. On the stand that limit is per card: one flip is 300ms, and a change crosses the whole stand in 800ms. The one exception is the intro (`app/[lang]/intro.tsx`): about five seconds for a first-time visitor, each card move still 500ms or less, skippable, and the hero stand does not move until it has lifted.
 
 ### Don't:
 - **Don't** change or recolour the logo or its two brand colours.

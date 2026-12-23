@@ -9,6 +9,7 @@
       "**",
       "!.trail",
       "!.claude",
+      "!.agents",
       "!brain",
       "!graft",
       "!openspec",

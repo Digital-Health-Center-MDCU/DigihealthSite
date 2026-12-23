@@ -1,0 +1,55 @@
+/* The intro cover. The inline script in intro.tsx sets data-intro on <html> for a first visit only. */
+.intro {
+  display: none;
+}
+
+html[data-intro] {
+  overflow: hidden;
+}
+
+html[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100; /* above the sticky header (10) and the skip link (11) */
+  display: block;
+  overflow: hidden;
+  background: var(--blue);
+  transition: opacity 400ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+html[data-intro="out"] .intro {
+  opacity: 0;
+}
+
+/* The animation is square. As wide as the longer side of the screen, it covers every screen shape. */
+.intro-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 100dvh);
+  translate: -50% -50%;
+}
+
+.intro-skip {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(1.25rem, 5vh, 2.5rem);
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(255 255 255 / 40%);
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.intro-skip:hover {
+  background: var(--blue-deep);
+}
+
+.intro-skip:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
