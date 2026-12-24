@@ -49,9 +49,11 @@ export function Intro({ skip }: { skip: string }): JSX.Element {
   useEffect(() => {
     const intro = window.__intro;
     if (!intro || document.documentElement.dataset.intro !== "") return;
-    let gone = false;
+    // Aborting stops the download when the visitor skips or the page goes away, and marks this run as over.
+    const controller = new AbortController();
+    const { signal } = controller;
     const leave = (): void => {
-      gone = true;
+      controller.abort();
       setStage(null);
     };
     window.addEventListener("intro:done", leave);
@@ -66,20 +68,23 @@ export function Intro({ skip }: { skip: string }): JSX.Element {
     Promise.all([
       import("@clayzo/webgl-player/react"),
       import("@clayzo/animation/bundle"),
-      fetch("/intro.clayzo"),
+      fetch("/intro.clayzo", { signal }),
     ])
       .then(async ([player, { readClayzoBundle }, response]) => {
         if (!response.ok) throw new Error(`intro: ${response.status}`);
         const bundle = await readClayzoBundle(
           new Uint8Array(await response.arrayBuffer()),
         );
-        if (!gone) setStage({ Player: player.ClayzoPlayer, bundle });
+        if (!signal.aborted) setStage({ Player: player.ClayzoPlayer, bundle });
       })
       // Any failure opens the site: the intro must never stand between a visitor and the page.
-      .catch(intro.end);
+      // An abort is not a failure: the cover is already lifting, or a remount is about to try again.
+      .catch(() => {
+        if (!signal.aborted) intro.end();
+      });
 
     return () => {
-      gone = true;
+      controller.abort();
       window.removeEventListener("intro:done", leave);
     };
   }, []);
