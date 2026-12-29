@@ -149,7 +149,7 @@ export const en: Dictionary = {
       },
       {
         name: "Artificial Intelligence",
-        desc: "Definitions and applications of artificial intelligence, knowledge representation, programming in Prolog, natural language processing, and machine learning methods.",
+        desc: "Definitions and applications of artificial intelligence, knowledge representation, programming in Python, natural language processing, and machine learning methods.",
       },
       {
         name: "Bioinformatics",

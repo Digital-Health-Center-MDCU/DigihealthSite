@@ -147,7 +147,7 @@ export const th = {
       },
       {
         name: "Artificial Intelligence",
-        desc: "คำจำกัดความและการประยุกต์ปัญญาประดิษฐ์ การแทนความรู้ การเขียนโปรแกรมภาษาโปรล็อก การประมวลผลภาษาธรรมชาติ กลวิธีการเรียนรู้ของเครื่อง",
+        desc: "คำจำกัดความและการประยุกต์ปัญญาประดิษฐ์ การแทนความรู้ การเขียนโปรแกรมภาษา Python, Natural Language Processing และ Machine Learning",
       },
       {
         name: "Bioinformatics",
