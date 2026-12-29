@@ -39,3 +39,21 @@ test("course names are the same in both languages", () => {
     [...t.courses.required, ...t.courses.electives].map((c) => c.name);
   assert.deepEqual(names(en), names(th));
 });
+
+test("the video block has a heading in both languages", () => {
+  assert.equal(en.video.title, "Introduction to the program");
+  assert.ok(th.video.title.length > 0);
+});
+
+test("every admission step has a date, and both languages give the same year and documents", () => {
+  assert.equal(th.admission.stages.length, 8);
+  assert.equal(en.admission.stages.length, 8);
+  // 2570 in the Buddhist calendar is 2027.
+  for (const stage of th.admission.stages) assert.match(stage.desc, /2570$/);
+  for (const stage of en.admission.stages) assert.match(stage.desc, /2027$/);
+  assert.equal(th.admission.docs.length, 3);
+  assert.deepEqual(
+    en.admission.docs.map((doc) => doc.href),
+    th.admission.docs.map((doc) => doc.href),
+  );
+});

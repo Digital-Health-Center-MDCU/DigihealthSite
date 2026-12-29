@@ -43,6 +43,9 @@ export const en: Dictionary = {
     statement:
       "For health and technology graduates, studying together as one cohort with the Faculty of Medicine and the Faculty of Engineering.",
   },
+  video: {
+    title: "Introduction to the program",
+  },
   program: {
     title: "What the program is",
     lead: "A program designed to develop a new generation of leaders with expertise in both AI technology and digital health systems.",
@@ -203,7 +206,7 @@ export const en: Dictionary = {
   },
   admission: {
     title: "Eligibility and dates",
-    lead: "Open to graduates with a bachelor's degree or equivalent, in one of two backgrounds, from an institution recognised by Thailand's Ministry of Higher Education, Science, Research and Innovation.",
+    lead: "Open to graduates with a bachelor's degree or equivalent from an institution recognised by Thailand's Ministry of Higher Education, Science, Research and Innovation.",
     whoTitle: "Who can apply",
     who: [
       {
@@ -226,24 +229,42 @@ export const en: Dictionary = {
         term: "Other requirements",
         desc: "As set out in the official admission announcement for that academic year, or as the program's executive committee sees fit.",
       },
+      {
+        term: "Graduates of other fields",
+        desc: "Applicants whose bachelor's degree is not in a related field, but who have work experience in medical innovation and digital health, or competition work in a related area.",
+      },
     ],
     stagesTitle: "Admission steps",
-    stageHead: "Step",
-    statusHead: "Date",
     stages: [
-      "Application period",
-      "List of candidates eligible for the selection exam",
-      "Selection exam",
-      "Selection results",
-      "Enrolment confirmation",
-      "List of admitted students",
-      "First registration",
-      "First semester begins",
+      { term: "Application period", desc: "1 February – 21 March 2027" },
+      {
+        term: "List of candidates eligible for the selection exam",
+        desc: "25 March 2027",
+      },
+      { term: "Selection exam", desc: "31 March 2027" },
+      { term: "Selection results", desc: "7 April 2027" },
+      { term: "Enrolment confirmation", desc: "8–11 April 2027" },
+      { term: "List of admitted students", desc: "31 May 2027" },
+      { term: "First registration", desc: "July 2027" },
+      { term: "First semester begins", desc: "August 2027" },
     ],
-    pending: "To be announced",
-    note: "Dates for the next intake have not been announced.",
     regNote: "Check first registration and semester start dates at the",
     regLink: "Office of the Registrar, Chulalongkorn University",
+    docsTitle: "Application documents",
+    docs: [
+      {
+        label: "Program details",
+        href: "https://drive.google.com/file/d/1dQn99ciEdcEuOTICOOeepx8CSAmWJL0H/view?usp=sharing",
+      },
+      {
+        label: "How to apply for the graduate selection exam",
+        href: "https://drive.google.com/file/d/1FPJch_IwE8kWu014NrSRN1IYsC8xW9m1/view?usp=sharing",
+      },
+      {
+        label: "CU-TEP 2027 application and exam schedule",
+        href: "https://drive.google.com/file/d/14Bn-GJb7TGy8hB1KRXnMhmN-r9FvKJWv/view?usp=sharing",
+      },
+    ],
   },
   work: {
     title: "Student work",
@@ -373,5 +394,11 @@ export const en: Dictionary = {
     programName:
       "Master of Science Program in Digital and AI Technologies in Health Systems (Interdisciplinary Program)",
     logoAlt: "Faculty of Medicine, Chulalongkorn University crest",
+    office: "Program office, Integrated Innovation and Digital Technology Unit",
+    address:
+      "Ananda Mahidol Building, 5th floor, Faculty of Medicine, Chulalongkorn University",
+    hours: "Open 9:00–16:00",
+    phoneLabel: "Tel.",
+    emailLabel: "Email",
   },
 };

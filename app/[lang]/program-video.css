@@ -1,0 +1,200 @@
+/* The program film under the card stunt. Tokens are in app/globals.css. */
+/* One column at every width: beside a heading the film would be half its size. */
+.section.program-video {
+  grid-template-columns: 1fr;
+}
+
+/* Never taller than 80% of the screen: the block narrows, so the frame stays 16:9 and the words stay in step with it. */
+.program-video > div:last-child {
+  width: min(100%, 72rem, 80svh * 16 / 9);
+}
+
+/* The heading sits above the film, so it does not stay put while the page scrolls. */
+.program-video .section-head {
+  position: static;
+}
+
+.film {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* A fixed dark, not --ink: the film is a stand at dusk in both modes. */
+.film-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #14163a;
+}
+
+.film-frame iframe {
+  border: 0;
+}
+
+.film-frame iframe,
+.film-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* No 3D in this browser: a still blue card with the film's last words. */
+.film[data-state="failed"] canvas {
+  display: none;
+}
+
+.film[data-state="failed"] .film-frame {
+  background: var(--blue);
+}
+
+/* White, not --accent: the ring is always on the dark frame. */
+.film-frame button:focus-visible {
+  outline-color: #fff;
+}
+
+.film-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  border: 0;
+  color: #14163a;
+  font: inherit;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  translate: -50% -50%;
+}
+
+.film-play::before {
+  border-block: 0.5rem solid transparent;
+  border-left: 0.8rem solid currentColor;
+  content: "";
+}
+
+.film-play:hover {
+  background: var(--pale);
+}
+
+.film-corner {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+}
+
+/* On a phone the words sit under the frame, at reading size; the space is kept so the page does not jump. */
+.film-words {
+  min-height: 14.5rem;
+  padding-top: 1rem;
+}
+
+/* On the narrowest phones the last words wrap to more lines. */
+@container (max-width: 17.5rem) {
+  .film-words {
+    min-height: 18rem;
+  }
+}
+
+.film-words > * {
+  animation: film-word 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes film-word {
+  from {
+    opacity: 0;
+  }
+}
+
+.film-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.film-sub,
+.film-item,
+.film-name {
+  margin-top: 0.375rem;
+}
+
+.film-sub {
+  color: var(--muted);
+}
+
+.film-item {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.film-words .btn {
+  margin-top: 0.75rem;
+}
+
+/* On a wide frame the words are laid over the picture, each line on its own dark block. */
+@container (min-width: 46rem) {
+  .film-words {
+    position: absolute;
+    bottom: 3.5cqw;
+    left: 3.5cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5cqw;
+    max-width: 58cqw;
+    min-height: 0;
+    padding: 0;
+    color: #fff;
+  }
+
+  .film-words p {
+    margin: 0;
+    padding: 0.3cqw 0.9cqw;
+    background: #14163a;
+    color: #fff;
+  }
+
+  .film-title {
+    font-size: 3.4cqw;
+  }
+
+  .film-sub,
+  .film-name {
+    font-size: 1.6cqw;
+  }
+
+  .film-item {
+    font-size: 2.2cqw;
+  }
+
+  .film-words .btn {
+    margin-top: 0.4cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-words > * {
+    animation: none;
+  }
+}
+
+.program-video .fold {
+  border-bottom: 1px solid var(--rule);
+}
+
+.program-video ol {
+  max-width: 62ch;
+  padding-bottom: 0.75rem;
+  color: var(--muted);
+  list-style: none;
+}
+
+.program-video li + li {
+  margin-top: 0.375rem;
+}

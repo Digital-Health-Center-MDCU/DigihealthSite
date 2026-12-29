@@ -129,15 +129,6 @@ h1 > span:not(.sr-only) {
   color: var(--paper);
 }
 
-.statement {
-  max-width: 88rem;
-  padding: 1.5rem var(--gutter) 0;
-  font-size: clamp(1.5rem, 2.65vw, 2.375rem);
-  font-weight: 300;
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-
 @media (min-width: 45rem) {
   .stand-label {
     flex: 0 1 auto;

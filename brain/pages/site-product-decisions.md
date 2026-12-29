@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [product, audience, i18n, stack]
 created: "2026-12-22T20:25:45"
-updated: "2026-12-23T11:36:05"
+updated: "2026-12-29T12:17:28"
 ---
 
 <!-- compiled_truth -->
@@ -54,4 +54,10 @@ updated: "2026-12-23T11:36:05"
   kind: decision
   summary: "Owner decided (2026-12-23): the new site keeps the old site's domain, digihealth.md.chula.ac.th, and the owner publishes it themselves. Old addresses redirect to the new pages (next.config.ts); canonical and language-pair links use this domain."
   source: "owner, chat 2026-12-23"
+  affects: [site-product-decisions]
+
+- time: 2026-12-29T12:17:28
+  kind: decision
+  summary: "Owner supplied confirmed facts on 2026-12-28, now on the site in Thai and English: the admission schedule for the 2570 BE (2027) intake (applications 1 Feb to 21 Mar 2570, first semester Aug 2570); the program office contact (Ananda Mahidol Building floor 5, 09.00-16.00, phone and digitalhealth@chula.md), shown in the footer; a new eligibility route for graduates of unrelated fields who have work experience in medical innovation and digital health or related competition work; and three Google Drive documents (program details, application steps, CU-TEP 2027 schedule). These replace the old site's drafts; other program facts still need owner confirmation."
+  source: "owner document เนื้อหาแก้ไขเว็บหลักสูตร.docx (2026-12-28)"
   affects: [site-product-decisions]

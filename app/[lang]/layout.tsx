@@ -105,6 +105,17 @@ export default async function LangLayout({
             {t.footer.faculty}
           </p>
           <p className="footer-program">{t.footer.programName}</p>
+          <address>
+            <strong>{t.footer.office}</strong>
+            {t.footer.address}
+            <br />
+            {t.footer.hours}
+            <br />
+            {t.footer.phoneLabel} <a href="tel:+66942654491">0-94-265-4491</a>
+            <br />
+            {t.footer.emailLabel}{" "}
+            <a href="mailto:digitalhealth@chula.md">digitalhealth@chula.md</a>
+          </address>
         </footer>
       </body>
     </html>

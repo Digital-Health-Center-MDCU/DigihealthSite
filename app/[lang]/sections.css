@@ -216,38 +216,129 @@ h2 {
   color: var(--pale);
 }
 
-.admission .facts > div,
-.stages tr {
+/* One column at every width: the blue field is the page's peak, so its dates get the full measure. */
+.section.admission {
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.admission .section-head {
+  position: static;
+}
+
+.admission h2 {
+  font-size: clamp(2.125rem, 3.6vw, 3.5rem);
+  line-height: 1.22;
+}
+
+.admission .label {
+  color: var(--pale);
+}
+
+.admission .label.sub {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* The two backgrounds the program takes, side by side and at statement size. */
+.tracks {
+  display: grid;
+}
+
+.tracks > div {
+  padding: 1.25rem 0 2rem;
   border-top: 1px solid rgb(255 255 255 / 0.4);
 }
 
+.tracks dt,
+.stage-date {
+  font-size: clamp(1.5rem, 2.65vw, 2.375rem);
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+.tracks dd {
+  max-width: 34rem;
+  margin-top: 0.75rem;
+  text-wrap: pretty;
+}
+
+.reqs {
+  display: grid;
+}
+
+/* Rows share a height across the two columns; the text stays under its term. */
+.reqs > div {
+  align-content: start;
+}
+
+.admission .facts > div {
+  border-top-color: rgb(255 255 255 / 0.4);
+}
+
+/* The schedule is a timeline: one rule down the side, one square card per step, the date ahead of its name. */
 .stages {
-  width: 100%;
-  margin-top: 2.5rem;
-  border-collapse: collapse;
+  margin-top: 1rem;
+  border-left: 1px solid rgb(255 255 255 / 0.4);
+  list-style-type: "";
 }
 
-.stages caption {
-  padding-bottom: 0.5rem;
+.stage {
+  position: relative;
+  display: grid;
+  gap: 0.25rem 4rem;
+  padding: 0.875rem 0;
+  font-size: 1.1875rem;
 }
 
-.stages th,
-.stages td {
-  padding: 0.75rem 0;
-  font-weight: 400;
-  text-align: left;
-  vertical-align: top;
+.stage::before {
+  content: "";
+  position: absolute;
+  /* Centred on the rule and on the date's first line. */
+  top: calc(0.875rem + clamp(1.5rem, 2.65vw, 2.375rem) * 0.625 - 0.25rem);
+  left: calc(-0.25rem - 0.5px);
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #fff;
 }
 
-.stages td {
-  padding-left: 1rem;
-  text-align: right;
+.stage span,
+.admission .note {
+  padding-left: clamp(1.25rem, 3vw, 2.5rem);
 }
 
-.status {
-  color: var(--pale);
-  font-size: 0.9375rem;
-  white-space: nowrap;
+.docs {
+  display: grid;
+  list-style-type: "";
+}
+
+/* Each document is a square-cornered tile: the whole tile is the link and turns to paper under the pointer. */
+.docs a {
+  display: flex;
+  align-items: end;
+  min-height: 5.5rem;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  color: #fff;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Neighbouring tiles share one rule; the tile under the pointer draws its own on top. */
+.docs a:hover {
+  position: relative;
+  border-color: #fff;
+  background: #fff;
+  color: var(--blue);
+}
+
+.docs li + li {
+  margin-top: -1px;
 }
 
 .note .link {
@@ -257,6 +348,36 @@ h2 {
 @media (min-width: 45rem) {
   .facts > div {
     grid-template-columns: 13rem 1fr;
+  }
+
+  .tracks,
+  .reqs {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+
+  /* Two to a row, so the term sits above its text instead of beside it. */
+  .reqs > div {
+    grid-template-columns: 1fr;
+  }
+
+  /* Halves, like the two backgrounds above: each step's name starts on the second column's edge. */
+  .stage {
+    grid-template-columns: 1fr 1fr;
+    align-items: baseline;
+  }
+
+  .stage span + span {
+    padding-left: 0;
+  }
+
+  .docs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .docs li + li {
+    margin-top: 0;
+    margin-left: -1px;
   }
 }
 
@@ -270,5 +391,13 @@ h2 {
     position: sticky;
     top: 6rem;
     align-self: start;
+  }
+
+  /* Title on the left, lead on the right, on the same halves as everything below them. */
+  .admission .section-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
   }
 }

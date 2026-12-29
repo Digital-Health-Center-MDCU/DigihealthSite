@@ -200,19 +200,27 @@ Plain ink text, underlined 2px at 0.35em offset on hover. The language switch is
 - **Marker rows:** blue square, 0.875rem gap, 0.875rem vertical padding, hairline above.
 - **Fact list:** semibold term, 1rem vertical padding, hairline above.
 - **Fold row:** a native `<details>` row for course descriptions and FAQ answers. The summary is at least 2.75rem high with a blue plus drawn from two 2px bars; the upright bar goes when the row is open. The answer is muted, 62ch wide.
-- **Stages table:** full width, stage on the left, status on the right in small pale text.
+- **Admission field:** one column at every width, in halves from 45rem. The title is at display size with the lead beside it from 62.5rem.
+- **Tracks:** the two backgrounds the program takes, side by side at statement size (weight 300), each under a hairline. The other conditions follow as a fact list, two to a row, the term above its text.
+- **Stages timeline:** an ordered list with one rule down the left and a 0.5rem white square per step. The date leads at statement size (weight 300); the step's name sits on the second half's edge, or under the date below 45rem.
+- **Document tiles:** one bordered square-cornered tile per document, three in a row from 45rem. The whole tile is the link; under the pointer it turns white with blue text.
 
 ### Entry list
 Student work on the home page: one link per article with a 16:9 picture (a poster shows its top), the date in muted small text, the title in semibold and a muted summary, with a hairline above each. Picture beside the text from 45rem. Styles in `app/[lang]/work/entries.css`.
 
 ### Article page
-`app/[lang]/work/[slug]`: one reading column, 62ch text, the hero's light `h1`, semibold `h2`. Photos run at column width; a poster is capped at 32rem and has a text link to the full-size file. Styles in `app/[lang]/work/article.css`.
+`app/[lang]/work/[slug]`: one reading column on small screens; from 62.5rem the home page's 5fr/7fr split, with the title, date and back link held (sticky) on the left and the story on the right. 62ch text, a light `h1` at the headline size on wide screens, semibold `h2`. Photos run at column width; a poster is capped at 32rem and has a text link to the full-size file. Styles in `app/[lang]/work/article.css`.
 
 ### People list
 Committee members: a 5rem square portrait, unframed and with no radius, then the name in semibold over the position, with a hairline above each row. Portraits are 240px square crops in `public/committee/`, numbered in list order.
 
 ### Photos
 Full column width, unframed, square, with a pin for the caption.
+
+### Program video
+The program's own intro video from YouTube, 16:9, in its own block after the stand's statement on both language pages (`app/[lang]/program-video.tsx`). The owner chose it on 2026-12-29 in place of the 3D film drawn in the page.
+- **Player:** YouTube's own, from `youtube-nocookie.com`, starting at 1:25. It never starts by itself and is fetched only when the block comes near the screen.
+- **Size:** one column at every width, up to 72rem, and never taller than 80% of the screen.
 
 ### Card stand (signature)
 A canvas of square flip cards on a blue field, spelling one short phrase at a time in the page's typeface.
@@ -240,7 +248,7 @@ A 44px icon button at the end of the header (`app/[lang]/theme-switch.tsx`): a m
 - **Do** build new marks and dividers from square cells and 1px rules.
 - **Do** set large type in Anuphan 300 and controls in 600.
 - **Do** keep touch targets at least 2.75rem high, and write CSS mobile-first in rem with the 45rem and 62.5rem breakpoints.
-- **Do** keep motion at 500ms or less and honour `prefers-reduced-motion`. On the stand that limit is per card: one flip is 300ms, and a change crosses the whole stand in 800ms. The one exception is the intro (`app/[lang]/intro.tsx`): about five seconds for a first-time visitor, each card move still 500ms or less, skippable, and the hero stand does not move until it has lifted.
+- **Do** keep motion at 500ms or less and honour `prefers-reduced-motion`. On the stand that limit is per card: one flip is 300ms, and a change crosses the whole stand in 800ms. The one exception is the intro (`app/[lang]/intro.tsx`): about five seconds for a first-time visitor, each card move still 500ms or less, skippable, and the hero stand does not move until it has lifted. The second exception is the program film: 45 seconds, started only by the visitor. Its points take up to two seconds to fly to a new shape, and its camera moves slowly through each whole scene, as a film camera does.
 
 ### Don't:
 - **Don't** change or recolour the logo or its two brand colours.

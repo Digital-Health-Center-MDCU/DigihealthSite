@@ -204,11 +204,20 @@ main:has(.admission:last-child) + .site-footer {
   color: var(--muted);
 }
 
+.site-footer address {
+  font-style: normal;
+}
+
 @media (min-width: 45rem) {
   .site-footer {
     grid-template-columns: auto 1fr 1fr;
     align-items: start;
     gap: 2rem;
+  }
+
+  /* The contact block sits under the unit name, clear of the crest. */
+  .site-footer address {
+    grid-column: 2 / -1;
   }
 }
 

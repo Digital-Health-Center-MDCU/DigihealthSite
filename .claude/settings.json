@@ -37,6 +37,7 @@
     ]
   },
   "enabledPlugins": {
-    "web-agent-testers@web-agent-testers": true
+    "web-agent-testers@web-agent-testers": true,
+    "taste-skill@taste-skill": true
   }
 }

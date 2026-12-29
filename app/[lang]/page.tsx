@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import type { JSX } from "react";
 import { CardStand } from "./card-stand";
 import { dictionaries, hasLocale } from "./dictionaries";
+import { ProgramVideo } from "./program-video";
 import {
   Audience,
   Careers,
@@ -53,8 +54,9 @@ export default async function HomePage({
           pauseLabel={t.hero.pause}
           playLabel={t.hero.play}
         />
-        <p className="statement">{t.hero.statement}</p>
       </section>
+
+      <ProgramVideo t={t} />
 
       <section className="section" id="program">
         <SectionHead title={t.program.title} lead={t.program.lead} />
@@ -109,27 +111,35 @@ export default async function HomePage({
         <SectionHead title={t.admission.title} lead={t.admission.lead} />
         <div>
           <h3 className="label">{t.admission.whoTitle}</h3>
-          <FactList items={t.admission.who} />
-          <table className="stages">
-            <caption className="label">{t.admission.stagesTitle}</caption>
-            <thead className="sr-only">
-              <tr>
-                <th scope="col">{t.admission.stageHead}</th>
-                <th scope="col">{t.admission.statusHead}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {t.admission.stages.map((stage) => (
-                <tr key={stage}>
-                  <th scope="row">{stage}</th>
-                  <td>
-                    <span className="status">{t.admission.pending}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="note">{t.admission.note}</p>
+          {/* The first two rows are the two backgrounds the program takes: they lead, the other conditions follow. */}
+          <dl className="tracks">
+            {t.admission.who.slice(0, 2).map(({ term, desc }) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{desc}</dd>
+              </div>
+            ))}
+          </dl>
+          <dl className="facts reqs">
+            {t.admission.who.slice(2).map(({ term, desc }) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{desc}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="label sub">{t.admission.stagesTitle}</h3>
+          <ol className="stages">
+            {t.admission.stages.map(({ term, desc }) => (
+              <li className="stage" key={term}>
+                {/* Non-breaking spaces keep each date whole; a date range may only break after its dash. */}
+                <span className="stage-date">
+                  {desc.replace(/(?<!–) /g, "\u00a0")}
+                </span>
+                <span>{term}</span>
+              </li>
+            ))}
+          </ol>
           <p className="note">
             {t.admission.regNote}{" "}
             <a
@@ -140,6 +150,16 @@ export default async function HomePage({
               {t.admission.regLink}
             </a>
           </p>
+          <h3 className="label sub">{t.admission.docsTitle}</h3>
+          <ul className="docs">
+            {t.admission.docs.map(({ label, href }) => (
+              <li key={href}>
+                <a href={href} rel="noreferrer">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

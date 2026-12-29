@@ -1,17 +1,28 @@
-/* A student work article: one reading column. Tokens are in app/globals.css. */
+/* A student work article. Tokens are in app/globals.css. */
+/* One column on small screens; on wide ones the home page's split: the title holds the left, the story runs on the right. */
 .article {
   display: grid;
-  gap: 1.25rem;
-  max-width: calc(44rem + 2 * var(--gutter));
-  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(4rem, 8vw, 7.5rem);
+  gap: 2rem;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) 0;
+}
+
+.article > header {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
 }
 
 .article h1 {
   text-wrap: balance;
 }
 
-.article > time {
+.article time {
   color: var(--muted);
+}
+
+.article-body {
+  display: grid;
+  gap: 1.25rem;
 }
 
 .article h2 {
@@ -31,6 +42,11 @@
   display: grid;
   gap: 0.5rem;
   margin: 0.75rem 0;
+}
+
+/* A picture that opens the story sits level with the title. */
+.article-body > :first-child {
+  margin-top: 0;
 }
 
 .article figure img {
@@ -54,6 +70,20 @@
   min-height: 2.75rem;
 }
 
-.article .back {
-  margin-top: 1.5rem;
+@media (min-width: 62.5rem) {
+  .article {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+
+  .article > header {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+
+  /* The title is in a narrower column here than the home page's, so it steps down to the section size. */
+  .article h1 {
+    font-size: clamp(1.75rem, 3.2vw, 2.875rem);
+  }
 }

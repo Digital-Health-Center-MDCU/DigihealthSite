@@ -160,3 +160,18 @@ test("a browser that cannot write to storage gets no intro", {
   await expect(browser.locator("h1")).toBeVisible();
   await expect(browser.locator(skipButton)).not.toBeVisible();
 });
+
+for (const lang of ["th", "en"]) {
+  test(`${lang}: the program's YouTube video sits under the card stunt`, {
+    platforms: ["web"],
+  }, async ({ app, browser }) => {
+    await app.open(`/${lang}`);
+    await expect(browser.locator(".hero + #video")).toBeVisible();
+    await expect(browser.locator("#video + #program")).toBeVisible();
+    await expect(
+      browser.locator(
+        '#video iframe[src="https://www.youtube-nocookie.com/embed/4rbLItJWFps?start=85"]',
+      ),
+    ).toBeVisible();
+  });
+}

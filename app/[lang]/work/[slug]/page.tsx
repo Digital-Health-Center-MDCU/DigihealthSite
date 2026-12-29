@@ -51,43 +51,47 @@ export default async function ArticlePage({
 
   return (
     <article className="article">
-      <h1>{copy.title}</h1>
-      <time dateTime={article.date}>{formatDate(article.date, lang)}</time>
-      {copy.blocks.map((block, i) => {
-        // Blocks never reorder, so the position is a stable key.
-        const key = `${article.slug}-${i}`;
-        if ("h" in block) return <h2 key={key}>{block.h}</h2>;
-        if ("p" in block) return <p key={key}>{block.p}</p>;
-        const image = article.images[block.img];
-        const picture = (
-          <Image
-            src={image.src}
-            alt={copy.alts[block.img]}
-            width={image.width}
-            height={image.height}
-            sizes={`(min-width: 45rem) ${image.poster ? 32 : 44}rem, 100vw`}
-          />
-        );
-        return (
-          <figure key={key} className={image.poster ? "poster" : undefined}>
-            {picture}
-            {block.caption && <figcaption>{block.caption}</figcaption>}
-            {image.poster && (
-              <a
-                className="link"
-                href={image.src}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t.work.fullSize}
-              </a>
-            )}
-          </figure>
-        );
-      })}
-      <Link className="link back" href={`/${lang}#work`}>
-        {t.work.back}
-      </Link>
+      <header>
+        <h1>{copy.title}</h1>
+        <time dateTime={article.date}>{formatDate(article.date, lang)}</time>
+        <Link className="link" href={`/${lang}#work`}>
+          {t.work.back}
+        </Link>
+      </header>
+      <div className="article-body">
+        {copy.blocks.map((block, i) => {
+          // Blocks never reorder, so the position is a stable key.
+          const key = `${article.slug}-${i}`;
+          if ("h" in block) return <h2 key={key}>{block.h}</h2>;
+          if ("p" in block) return <p key={key}>{block.p}</p>;
+          const image = article.images[block.img];
+          const picture = (
+            <Image
+              src={image.src}
+              alt={copy.alts[block.img]}
+              width={image.width}
+              height={image.height}
+              sizes={`(min-width: 62.5rem) ${image.poster ? 32 : 46}rem, 100vw`}
+            />
+          );
+          return (
+            <figure key={key} className={image.poster ? "poster" : undefined}>
+              {picture}
+              {block.caption && <figcaption>{block.caption}</figcaption>}
+              {image.poster && (
+                <a
+                  className="link"
+                  href={image.src}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.work.fullSize}
+                </a>
+              )}
+            </figure>
+          );
+        })}
+      </div>
     </article>
   );
 }
