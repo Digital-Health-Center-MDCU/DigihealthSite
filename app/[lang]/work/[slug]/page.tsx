@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { JSX } from "react";
+import { basePath } from "../../../base-path";
 import { dictionaries, hasLocale } from "../../dictionaries";
 import { articles, formatDate, type Slug } from "../articles";
 import { articlesEn } from "../articles-en";
@@ -81,7 +82,7 @@ export default async function ArticlePage({
               {image.poster && (
                 <a
                   className="link"
-                  href={image.src}
+                  href={`${basePath}${image.src}`}
                   target="_blank"
                   rel="noreferrer"
                 >

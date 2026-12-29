@@ -36,6 +36,7 @@ The site is a Next.js 16 app (App Router, React 19) in `app/`. It has the home p
 - `pnpm run dev` — Next.js dev server at http://localhost:3000.
 - `pnpm run build` — production build.
 - `pnpm run start` — serve the production build.
+- `STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH=/DigihealthSite pnpm run build` — the GitHub Pages build: a static export in `out/`. `.github/workflows/pages.yml` runs it on every push to `main` and publishes it. In this mode pages are folders (`/th/`), pictures are not resized, and the redirects in `next.config.ts` do not exist; `public/index.html` opens the Thai site instead. A plain link or `fetch` to a site path must go through `app/base-path.ts`.
 
 ## Conventions
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { JSX, ReactNode } from "react";
 import "../globals.css";
+import { pageHref } from "../base-path";
 import "./intro.css";
 import "./theme.css";
 import { dictionaries, hasLocale, locales } from "./dictionaries";
@@ -51,14 +52,15 @@ export default async function LangLayout({
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = dictionaries[lang];
+  const home = pageHref(`/${lang}`);
   const links = [
-    [`/${lang}#program`, t.nav.program],
-    [`/${lang}#courses`, t.nav.courses],
-    [`/${lang}#format`, t.nav.format],
-    [`/${lang}#committee`, t.nav.committee],
-    [`/${lang}#work`, t.nav.work],
-    [`/${lang}#faq`, t.nav.faq],
-    [`/${lang}#admission`, t.nav.admission],
+    [`${home}#program`, t.nav.program],
+    [`${home}#courses`, t.nav.courses],
+    [`${home}#format`, t.nav.format],
+    [`${home}#committee`, t.nav.committee],
+    [`${home}#work`, t.nav.work],
+    [`${home}#faq`, t.nav.faq],
+    [`${home}#admission`, t.nav.admission],
   ];
 
   return (

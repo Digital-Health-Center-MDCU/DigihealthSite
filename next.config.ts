@@ -45,7 +45,17 @@ export const oldAddresses: [from: string, to: string][] = [
   ],
 ];
 
-const nextConfig: NextConfig = {
+// GitHub Pages serves files only. Its build is a static export under the repo's path: pictures are
+// not resized, and the redirects below do not exist there (public/index.html opens the Thai site).
+const staticExport: NextConfig = {
+  output: "export",
+  // Each page is a folder with an index.html. Without this, th.html sits beside the th/ folder and Pages serves the folder.
+  trailingSlash: true,
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  images: { loader: "custom", loaderFile: "./image-loader.ts" },
+};
+
+const server: NextConfig = {
   async redirects() {
     return [
       // The old site is Thai-first, so the bare domain opens the Thai site.
@@ -60,4 +70,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default process.env.STATIC_EXPORT === "true" ? staticExport : server;

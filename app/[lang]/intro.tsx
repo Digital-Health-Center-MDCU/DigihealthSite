@@ -4,6 +4,7 @@ import type { LoadedClayzo } from "@clayzo/animation/bundle";
 import type { ClayzoPlayer } from "@clayzo/webgl-player/react";
 import type { JSX } from "react";
 import { useEffect, useRef, useState } from "react";
+import { basePath } from "../base-path";
 
 const KEY = "intro";
 /** The animation's length: 1200 ticks at 240 a second (`intro/document.ts`). */
@@ -68,7 +69,7 @@ export function Intro({ skip }: { skip: string }): JSX.Element {
     Promise.all([
       import("@clayzo/webgl-player/react"),
       import("@clayzo/animation/bundle"),
-      fetch("/intro.clayzo", { signal }),
+      fetch(`${basePath}/intro.clayzo`, { signal }),
     ])
       .then(async ([player, { readClayzoBundle }, response]) => {
         if (!response.ok) throw new Error(`intro: ${response.status}`);
